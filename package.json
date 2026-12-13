@@ -15,7 +15,8 @@
     "dist:win:installer": "electron-builder --win nsis --x64",
     "dist:linux": "electron-builder --linux AppImage deb rpm --x64",
     "dist:linux:appimage": "electron-builder --linux AppImage --x64",
-    "dist:linux:deb": "electron-builder --linux deb --x64"
+    "dist:linux:deb": "electron-builder --linux deb --x64",
+    "dist:mac": "electron-builder --mac dmg zip --arm64"
   },
   "devDependencies": {
     "electron": "^35.1.5",
@@ -50,6 +51,25 @@
       "maintainer": "Nexara",
       "icon": "build/icon.png"
     },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64"
+          ]
+        },
+        {
+          "target": "zip",
+          "arch": [
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.utilities",
+      "artifactName": "Nexara-${version}-${arch}.${ext}",
+      "icon": "build/icon.icns"
+    },
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
@@ -57,5 +77,5 @@
       "createStartMenuShortcut": true
     }
   },
-  "homepage": "https://example.com/nexara"
+  "homepage": "https://example.com"
 }
