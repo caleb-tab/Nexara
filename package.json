@@ -1,0 +1,61 @@
+{
+  "name": "nexara-browser",
+  "productName": "Nexara",
+  "version": "1.2.3",
+  "description": "Nexara, a custom desktop browser and workspace.",
+  "main": "src/main.js",
+  "author": {
+    "name": "Nexara",
+    "email": "noreply@example.com"
+  },
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win nsis portable --x64",
+    "dist:win:installer": "electron-builder --win nsis --x64",
+    "dist:linux": "electron-builder --linux AppImage deb rpm --x64",
+    "dist:linux:appimage": "electron-builder --linux AppImage --x64",
+    "dist:linux:deb": "electron-builder --linux deb --x64"
+  },
+  "devDependencies": {
+    "electron": "^35.1.5",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.nexara.browser",
+    "productName": "Nexara",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "artifactName": "Nexara-${version}-${arch}.${ext}",
+      "icon": "build/icon.ico"
+    },
+    "linux": {
+      "target": [
+        "AppImage",
+        "deb",
+        "rpm"
+      ],
+      "category": "Network;WebBrowser",
+      "artifactName": "Nexara-${version}-${arch}.${ext}",
+      "maintainer": "Nexara",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    }
+  },
+  "homepage": "https://example.com/nexara"
+}

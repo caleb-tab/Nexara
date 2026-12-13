@@ -1,0 +1,830 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nexara – Your Digital World</title>
+<meta name="claude:search" content="Nexara is a dark, interactive hub with a customizable dashboard, notes workspace, a music player, a gallery, theme customization and links to AI assistants. It looks like a modern SaaS dashboard with a compact sidebar, purple, blue and cyan accents. Similar to a personal start page or startpage-style homepage.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#05060f;--panel:#0c1024;--panel2:#131838;--text:#e8eaff;--muted:#8a90b8;--line:#1e2450;--a1:#8b5cf6;--a2:#3b82f6;--a3:#22d3ee;--pad:20px}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh;
+background-image:radial-gradient(900px 500px at 85% -10%,color-mix(in srgb,var(--a1) 25%,transparent),transparent),radial-gradient(700px 400px at -5% 110%,color-mix(in srgb,var(--a3) 14%,transparent),transparent);background-attachment:fixed}
+body.flat{background-image:none;background-color:color-mix(in srgb,var(--a1) 22%,#05060f)}body.aurora{background-image:linear-gradient(135deg,#05060f 5%,color-mix(in srgb,var(--a2) 30%,#05060f) 50%,color-mix(in srgb,var(--a1) 45%,#05060f))}
+nav{position:fixed;left:0;top:env(safe-area-inset-top,0px);bottom:0;width:76px;background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(12px);border-right:1px solid var(--line);display:flex;flex-direction:column;align-items:center;gap:6px;padding:16px 0;z-index:5}
+.logo{width:46px;height:46px;margin:0 0 12px;display:grid;place-items:center}.logo img{width:100%;height:100%;object-fit:contain;border-radius:14px}
+nav button{width:50px;height:50px;border:0;border-radius:16px;background:none;color:var(--muted);cursor:pointer;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;transition:.25s}
+nav button small{font-size:9px}nav button:hover{background:var(--panel2);color:var(--text)}
+nav button.on{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;box-shadow:0 6px 20px color-mix(in srgb,var(--a1) 45%,transparent)}
+main{margin-left:76px;padding:calc(var(--pad) + 8px) var(--pad);max-width:1200px}
+section{display:none;animation:in .4s ease}section.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+h1{font-size:26px;margin:0 0 4px}h2{font-size:15px;margin:0 0 12px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
+.sub{color:var(--muted);margin:0 0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
+.card{background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:18px;transition:.25s}
+.card:hover{transform:translateY(-3px);border-color:var(--a1)}
+.big{font-size:38px;font-weight:700;background:linear-gradient(135deg,var(--a3),var(--a1));-webkit-background-clip:text;background-clip:text;color:transparent}
+.chip{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:7px 14px;border-radius:99px;cursor:pointer;font-size:13px;margin:0 6px 8px 0}
+.chip.on{background:var(--a1);color:#fff;border-color:var(--a1)}
+.btn{background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;border:0;border-radius:12px;padding:10px 16px;cursor:pointer;font-weight:600;transition:.2s}.btn:hover{filter:brightness(1.15)}
+.btn.ghost{background:var(--panel2);color:var(--text)}
+input,textarea{width:100%;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 13px;font:inherit}
+input:focus,textarea:focus{outline:2px solid var(--a2);border-color:transparent}
+.tag{font-size:11px;color:var(--a3);text-transform:uppercase;letter-spacing:.08em}
+.row{display:flex;gap:10px;align-items:center}.row>*{flex:0 0 auto}.row input{flex:1}
+ul{list-style:none;padding:0;margin:0}li.item{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line);font-size:14px}
+li.item:last-child{border:0}.x{background:none;border:0;color:var(--muted);cursor:pointer;font-size:16px}
+#arena{position:relative;height:340px;border-radius:20px;background:var(--panel);border:1px solid var(--line);overflow:hidden;touch-action:manipulation}
+.orb{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#fff,var(--a3) 40%,var(--a1));cursor:pointer;box-shadow:0 0 24px var(--a3);animation:pop .25s ease}
+@keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
+.bar{height:6px;background:var(--panel2);border-radius:9px;overflow:hidden;margin:12px 0}.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--a1),var(--a3))}
+.sw{width:42px;height:42px;border-radius:50%;border:3px solid transparent;cursor:pointer;margin-right:8px}.sw.on{border-color:#fff}
+#chat{height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.msg{max-width:85%;padding:10px 14px;border-radius:16px;font-size:14px;line-height:1.5;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:linear-gradient(135deg,var(--a1),var(--a2))}.msg.ai{background:var(--panel2)}
+.track{cursor:pointer}.track.on b{color:var(--a3)}
+nav{overflow-y:auto;scrollbar-width:none;padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
+.hero{position:relative;overflow:hidden;border-radius:26px;padding:32px 28px;margin-bottom:16px;border:1px solid var(--line);background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 55%,var(--panel)),color-mix(in srgb,var(--a2) 35%,var(--panel)) 60%,var(--panel))}
+.hero:after{content:"N";position:absolute;right:24px;top:-30px;font-size:180px;opacity:.12;font-weight:700}
+.hero h1{font-size:32px}.hero .sub{color:#c9ccf0;margin:0}
+.bento{grid-template-columns:repeat(4,1fr)}
+@media(max-width:900px){.bento{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:700px){
+nav{width:60px;gap:4px;padding-top:12px}.logo{width:42px;height:42px;margin-bottom:6px}
+nav button{width:46px;height:46px;border-radius:14px}nav button small{display:none}
+main{margin-left:60px;padding:16px 12px}
+.hero{padding:22px 18px}.hero h1{font-size:24px}.hero:after{font-size:120px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.big{font-size:30px}#arena{height:300px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+body.compact{--pad:12px}body.compact .card{padding:12px}
+.wl{color:var(--a3);cursor:pointer;text-decoration:underline dotted}.wl.ghost{color:var(--muted)}
+#gs{position:relative;margin-bottom:22px;max-width:560px;z-index:6}#gsq{border-radius:99px;padding:13px 20px}
+#gres{display:none;position:absolute;left:0;right:0;top:calc(100% + 8px);background:var(--panel);border:1px solid var(--line);border-radius:20px;box-shadow:0 20px 50px rgba(0,0,0,.5);max-height:60vh;overflow:auto;padding:6px}
+.gi{display:flex;gap:10px;align-items:center;padding:10px 12px;border-radius:12px;cursor:pointer;font-size:14px}.gi:hover{background:color-mix(in srgb,var(--a1) 18%,transparent)}
+.gi .tag{width:62px;flex:none}.gi b{flex:none;max-width:40%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.gi .sub{flex:1;margin:0;font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.flash{animation:fl 1.5s}
+#gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+#gal .it{position:relative;aspect-ratio:1;border-radius:22px;overflow:hidden;border:1px solid var(--line);cursor:pointer;background:var(--panel)}
+#gal img{width:100%;height:100%;object-fit:cover;transition:transform .35s}#gal .it:hover img{transform:scale(1.07)}
+#gal .cap{position:absolute;left:0;right:0;bottom:0;padding:22px 12px 10px;font-size:12px;background:linear-gradient(transparent,rgba(3,4,12,.85));white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gal .del{position:absolute;top:8px;right:8px;background:rgba(3,4,12,.7);color:#fff;border-radius:99px;padding:4px 9px;font-size:12px}
+#lb{position:fixed;inset:0;z-index:50;display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(3,4,12,.94);padding:16px}
+#lb img{max-width:94vw;max-height:74vh;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.6)}@keyframes fl{0%{box-shadow:0 0 0 3px var(--a3)}100%{box-shadow:0 0 0 0 transparent}}
+select{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font:inherit;max-width:100%}
+/* v3 redesign */
+:root{--glass:color-mix(in srgb,var(--panel) 72%,transparent)}
+nav{left:12px;top:calc(12px + env(safe-area-inset-top,0px));bottom:calc(12px + env(safe-area-inset-bottom,0px));width:70px;border:1px solid color-mix(in srgb,var(--a1) 25%,var(--line));border-radius:28px;background:var(--glass);box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.06);padding:16px 0}
+nav button{border-radius:18px;width:52px;height:52px}
+nav button.on{box-shadow:0 8px 24px color-mix(in srgb,var(--a1) 55%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+main{margin-left:98px;padding:32px 32px 48px;max-width:1240px}
+section>h1{font-size:34px;letter-spacing:-.03em;background:linear-gradient(90deg,#fff,color-mix(in srgb,var(--a3) 70%,#fff));-webkit-background-clip:text;background-clip:text;color:transparent}
+section>.sub{font-size:15px;margin-bottom:26px}
+.card{background:linear-gradient(160deg,color-mix(in srgb,var(--panel2) 85%,transparent),color-mix(in srgb,var(--panel) 92%,transparent));border:1px solid color-mix(in srgb,var(--a1) 20%,var(--line));border-radius:26px;padding:22px;box-shadow:0 14px 34px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05)}
+.card:hover{box-shadow:0 18px 44px color-mix(in srgb,var(--a1) 25%,transparent),inset 0 1px 0 rgba(255,255,255,.07)}
+.card h2{font-size:12px;letter-spacing:.12em}
+.hero{border-radius:32px;padding:44px 36px;margin-bottom:18px;box-shadow:0 24px 60px color-mix(in srgb,var(--a1) 28%,transparent)}
+.hero h1{font-size:42px;letter-spacing:-.03em;margin-bottom:8px}.hero .sub{font-size:16px}
+.bento{gap:16px}.bento .card:nth-child(1){grid-column:span 2}.bento .card:nth-child(2){grid-column:span 2}.bento .card:nth-child(3){grid-column:1/-1}
+.bento .card:nth-child(1) .big{font-size:56px}
+.chip{border-radius:99px;padding:9px 16px;background:var(--glass);backdrop-filter:blur(8px)}.chip:hover{border-color:var(--a1);color:var(--text)}
+.chip.on{background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 18px color-mix(in srgb,var(--a1) 40%,transparent)}
+.btn{border-radius:99px;padding:11px 22px;box-shadow:0 8px 22px color-mix(in srgb,var(--a1) 40%,transparent)}
+input,textarea{border-radius:16px;background:var(--glass)}
+li.item{padding:13px 8px;border-radius:12px}li.item:hover{background:color-mix(in srgb,var(--a1) 10%,transparent)}
+.ico{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;font-size:22px;margin-bottom:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 40%,transparent),color-mix(in srgb,var(--a3) 28%,transparent))}
+#arena{border-radius:28px;background-image:radial-gradient(color-mix(in srgb,var(--a2) 25%,transparent) 1px,transparent 1px);background-size:26px 26px;background-color:var(--panel)}
+#music .card:nth-of-type(1){background:linear-gradient(135deg,color-mix(in srgb,var(--a1) 45%,var(--panel)),var(--panel))}
+.msg{border-radius:20px}.sw{display:inline-block;flex:none;width:48px;height:48px;box-shadow:0 6px 16px rgba(0,0,0,.4)}
+@media(max-width:700px){
+nav{left:8px;width:54px;border-radius:22px;padding:12px 0;top:calc(8px + env(safe-area-inset-top,0px));bottom:calc(8px + env(safe-area-inset-bottom,0px))}
+nav button{width:42px;height:42px;border-radius:14px}
+main{margin-left:70px;padding:18px 12px 32px}
+section>h1{font-size:26px}.hero{padding:26px 20px;border-radius:26px}.hero h1{font-size:28px}
+.bento .card:nth-child(1) .big{font-size:40px}.card{padding:16px;border-radius:22px}}
+#clock.digital{font-family:ui-monospace,"Cascadia Mono",Consolas,Menlo,monospace;letter-spacing:.06em;background:#03040c;color:var(--a3);display:inline-block;padding:4px 18px;border-radius:14px;border:1px solid var(--line)}
+#clock.neon{background:none;color:#fff;font-weight:300;text-shadow:0 0 6px var(--a3),0 0 18px var(--a1),0 0 38px var(--a1)}
+#clock.elegant{font-family:Georgia,"Times New Roman",serif;font-style:italic;font-weight:400;background:none;color:var(--text)}
+#clock.analog{background:none;color:var(--text)}#clock.analog svg{display:block;width:130px;height:130px;margin-bottom:6px}
+[dir=rtl] nav{left:auto;right:12px}[dir=rtl] main{margin-left:0;margin-right:98px}[dir=rtl] .hero:after{right:auto;left:24px}
+@media(max-width:700px){[dir=rtl] nav{right:8px}[dir=rtl] main{margin-right:70px}}
+nav button small{max-width:50px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+
+/* Nexara workspace navigation: horizontal app switcher inside the browser canvas. */
+nav{position:sticky;left:auto;right:auto;top:0;bottom:auto;width:100%;height:66px;min-height:66px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:color-mix(in srgb,var(--panel) 88%,transparent);backdrop-filter:blur(18px);display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:7px;padding:8px 24px;overflow-x:auto;overflow-y:hidden;z-index:5}
+.logo{font-size:24px;margin:0 18px 0 0;flex:none}
+nav button{width:auto;min-width:64px;height:46px;padding:0 12px;border-radius:13px;flex:none;gap:2px;font-size:17px}
+nav button small{font-size:10px}
+main{margin:0;padding:28px 30px 48px;max-width:1320px}
+@media(max-width:700px){nav{height:58px;min-height:58px;padding:6px 10px;gap:3px}.logo{font-size:20px;margin-right:6px}nav button{min-width:48px;width:auto;height:42px;padding:0 9px}nav button small{display:block;font-size:9px}main{margin:0;padding:18px 14px 32px}}
+
+</style>
+</head>
+<body>
+<nav id="nav"></nav>
+<main>
+<div id="gs"><input id="gsq" placeholder="Search notes, songs, settings… (press /)" autocomplete="off"><div id="gres"></div></div>
+<section id="home" class="on">
+<div class="hero"><h1 id="hi">Welcome back</h1><p class="sub">Your world, your way. Everything lives here.</p></div>
+<div class="grid bento">
+<div class="card"><h2>Time</h2><div class="big" id="clock"></div><div class="sub" id="date" style="margin:0"></div></div>
+<div class="card"><h2>Workspace</h2><div class="big" id="ncount">0</div><div class="sub" style="margin:0">notes saved</div></div>
+<div class="card"><h2>Shortcuts</h2><div style="display:flex;flex-wrap:wrap" id="short"></div></div>
+</div>
+<h2 style="margin-top:26px">Account</h2><div class="card"><p class="sub" id="awho" style="margin:0 0 12px"></p>
+<form id="aform" class="row" style="flex-wrap:wrap;display:none"><input id="aemail" type="email" placeholder="Email" autocomplete="username" required style="min-width:180px"><input id="apass" type="password" placeholder="Password" autocomplete="current-password" required minlength="6" style="min-width:180px"><button class="btn">Sign in</button></form>
+<button class="btn ghost" id="asignout" style="display:none">Sign out</button><p class="sub" id="astat" style="margin:10px 0 0;font-size:13px"></p></div>
+<h2 style="margin-top:26px">Recent activity</h2><div class="card"><ul id="recent"></ul></div>
+</section>
+
+<section id="work"><h1>Workspace</h1><p class="sub">Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in on Home to sync them across devices.</p>
+<div class="card" style="margin-bottom:14px"><input id="ntitle" placeholder="Title"><textarea id="nbody" rows="4" placeholder="Write something… use [[Title]] to link notes" style="margin:10px 0"></textarea>
+<div class="row" style="flex-wrap:wrap;margin-bottom:12px"><input id="ntg" placeholder="Tags, comma separated" style="min-width:160px"><select id="nlink"></select></div>
+<div class="row" style="flex-wrap:wrap"><div id="ncols"></div><button class="btn" id="nadd">Save note</button><button class="btn ghost" id="ncancel" style="display:none">Cancel</button></div></div>
+<div class="row" style="margin-bottom:12px"><input id="nsearch" placeholder="Search notes"></div><div id="ntags"></div>
+<div class="grid" id="notes"></div></section>
+
+<section id="music"><h1>Music</h1><p class="sub">Add your own MP3s or other audio files and they stay in your library.</p>
+<div class="row" style="margin-bottom:14px;flex-wrap:wrap"><label class="btn" style="cursor:pointer">＋ Add your songs<input type="file" id="mf" accept="audio/*" multiple hidden></label><button class="btn ghost" id="mclr">Remove my songs</button></div>
+<div id="chips2"></div>
+<div class="card" style="margin-bottom:14px"><div class="row"><button class="btn" id="pp">▶</button><div style="flex:1"><b id="np">Pick a track</b><div class="bar"><i id="prog"></i></div></div></div></div>
+<div class="card"><ul id="tracks"></ul></div></section>
+
+
+
+<section id="models"><h1>Models</h1><p class="sub">Build 3D models out of shapes, then download them for your game. Saved in this browser.</p>
+<div id="madd"></div>
+<div id="mmode"><button class="chip on" data-mode="move">✥ Move</button><button class="chip" data-mode="size">⤢ Size</button><button class="chip" data-mode="rotate">⟳ Rotate</button></div>
+<div style="position:relative"><canvas id="mcv" style="display:block;width:100%;height:420px;border-radius:22px;border:1px solid var(--line);touch-action:none;cursor:grab"></canvas><svg id="mgz" style="position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none;overflow:hidden;border-radius:22px"></svg></div>
+<p class="sub" id="minfo" style="margin:10px 0"></p>
+<div class="row" style="flex-wrap:wrap;margin-bottom:14px"><button class="btn ghost" id="min">Zoom in</button><button class="btn ghost" id="mout">Zoom out</button><button class="btn ghost" id="mundo">Undo</button><button class="btn ghost" id="mnew">Clear</button><button class="btn" id="mexp">Download .obj</button></div>
+<div class="card" id="medit" style="display:none"><div id="mnums"></div><div class="row" style="flex-wrap:wrap"><label>Color <input type="color" id="mcol" style="width:60px;height:40px;padding:4px;vertical-align:middle"></label><button class="btn ghost" id="mdup">Duplicate</button><button class="btn ghost" id="mdel">Delete</button></div></div></section>
+
+<section id="art"><h1>Art</h1><p class="sub">Draw anything you want. Your drawing is kept in this browser.</p>
+<div id="atools"><button class="chip on" data-tool="brush">Brush</button><button class="chip" data-tool="eraser">Eraser</button><button class="chip" data-tool="fill">Fill</button><button class="chip" data-tool="line">Line</button><button class="chip" data-tool="rect">Rectangle</button><button class="chip" data-tool="circle">Circle</button></div>
+<div class="row" style="flex-wrap:wrap;margin-bottom:12px;gap:18px"><label>Color <input type="color" id="acol" value="#000000" style="width:60px;height:40px;padding:4px;vertical-align:middle"></label><label>Size <input type="range" id="asize" min="1" max="80" value="8" style="width:140px;padding:0;vertical-align:middle"></label><label>Opacity <input type="range" id="aop" min="5" max="100" value="100" style="width:140px;padding:0;vertical-align:middle"></label></div>
+<canvas id="acv" width="1200" height="800" style="display:block;width:100%;max-width:900px;aspect-ratio:3/2;border-radius:18px;background:#fff;touch-action:none;cursor:crosshair"></canvas>
+<div class="row" style="flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="aundo">Undo</button><button class="btn ghost" id="aclear">Clear</button><button class="btn ghost" id="adown">Download</button><button class="btn" id="agal">Save to Gallery</button></div>
+<p class="sub" id="amsg" style="margin-top:10px"></p></section>
+
+<section id="gallery"><h1>Gallery</h1><p class="sub">Keep your images, wallpapers and photos in one place. They stay in this browser.</p>
+<div class="row" style="margin-bottom:16px;flex-wrap:wrap"><label class="btn" style="cursor:pointer">＋ Add images<input type="file" id="gf" accept="image/*" multiple hidden></label><button class="btn ghost" id="gclr">Remove all</button></div>
+<div id="gal"></div></section>
+
+<section id="ai"><h1>NexAI</h1><p class="sub">Ask me to brainstorm, plan or organize. NexAI is being rebuilt for Nexara. Its secure connection is coming in a future update.</p>
+<div class="card">
+<div class="row" style="margin-bottom:12px;flex-wrap:wrap">
+<span class="tag">NEXAI</span>
+<span id="nexaiProviderStatus" class="tag">● READY TO CONNECT</span>
+</div>
+<div id="nexaichat" style="height:300px;overflow:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:12px"></div>
+<div class="row"><input id="nexaiq" placeholder="Try: ideas for a podcast, or: plan my week"><button class="btn" id="nexaisend">Send</button></div>
+<div style="margin-top:10px"><span class="chip" data-np="Give me project ideas">Project ideas</span><span class="chip" data-np="Plan my week">Plan my week</span><span class="chip" data-np="Help me organize my notes">Organize notes</span></div>
+</div></section>
+
+<section id="themes"><h1>Customization</h1><p class="sub">Make it yours. Changes save automatically.</p>
+<div class="card" style="margin-bottom:14px"><h2>Language</h2><select id="lang" aria-label="Language"></select></div>
+<div class="card" style="margin-bottom:14px"><h2>Accent</h2><div id="sws" style="display:flex;flex-wrap:wrap;gap:10px"></div></div>
+<div class="card" style="margin-bottom:14px"><h2>Background</h2><span class="chip" data-bg="">Nebula</span><span class="chip" data-bg="aurora">Aurora</span><span class="chip" data-bg="flat">Solid</span></div>
+<div class="card" style="margin-bottom:14px"><h2>Clock style</h2><div id="cstyle"><button class="chip" data-cs="classic">Classic</button><button class="chip" data-cs="digital">Digital</button><button class="chip" data-cs="neon">Neon</button><button class="chip" data-cs="elegant">Elegant</button><button class="chip" data-cs="analog">Analog</button></div>
+<h2 style="margin-top:12px">Time format</h2><div id="cfmt"><button class="chip" data-h="0">12-hour</button><button class="chip" data-h="1">24-hour (military)</button></div></div>
+<div class="card"><h2>Layout</h2><span class="chip" data-lay="">Comfortable</span><span class="chip" data-lay="compact">Compact</span></div></section>
+
+</main>
+<div id="lb"><img id="lbi" alt=""><div id="lbc" class="sub" style="margin:0"></div><div class="row"><button class="btn ghost" id="lbp">‹</button><button class="btn ghost" id="lbx">Close</button><button class="btn ghost" id="lbn">›</button></div></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4"></script>
+<script>
+// ---- Paste your two Supabase values between the quotes ----
+const SUPABASE_URL='https://cwmgnbsyjbhbuaymyczv.supabase.co';
+const SUPABASE_KEY='sb_publishable_CPT3yyNqjDSTkrY9qWnW0A_SRzarZHI';
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const ld=(k,d)=>{try{const v=localStorage.getItem('inf_'+k);return v?JSON.parse(v):d}catch(e){return d}};
+const sv=(k,v)=>{try{localStorage.setItem('inf_'+k,JSON.stringify(v))}catch(e){}};
+const esc=s=>{const d=document.createElement('div');d.textContent=s;return d.innerHTML};
+// Languages. Each line below is: English|es|de|fr|pt|ru|ar|zh|ja|ko
+const LANGS=[['en','English'],['es','Español'],['de','Deutsch'],['fr','Français'],['pt','Português'],['ru','Русский'],['ar','العربية'],['zh','中文'],['ja','日本語'],['ko','한국어']];
+const WORDS=`
+Home|Inicio|Start|Accueil|Início|Главная|الرئيسية|主页|ホーム|홈
+Notes|Notas|Notizen|Notes|Notas|Заметки|الملاحظات|笔记|ノート|노트
+Music|Música|Musik|Musique|Música|Музыка|الموسيقى|音乐|音楽|음악
+Art|Arte|Kunst|Dessin|Arte|Рисунок|الرسم|绘画|アート|그림
+Models|Modelos|Modelle|Modèles|Modelos|Модели|النماذج|模型|モデル|모델
+Gallery|Galería|Galerie|Galerie|Galeria|Галерея|المعرض|图库|ギャラリー|갤러리
+Style|Estilo|Stil|Style|Estilo|Стиль|المظهر|外观|スタイル|스타일
+Good morning|Buenos días|Guten Morgen|Bonjour|Bom dia|Доброе утро|صباح الخير|早上好|おはようございます|좋은 아침이에요
+Good afternoon|Buenas tardes|Guten Tag|Bon après-midi|Boa tarde|Добрый день|مساء الخير|下午好|こんにちは|좋은 오후예요
+Good evening|Buenas noches|Guten Abend|Bonsoir|Boa noite|Добрый вечер|مساء الخير|晚上好|こんばんは|좋은 저녁이에요
+Your world, your way. Everything lives here.|Tu mundo, a tu manera. Todo está aquí.|Deine Welt, auf deine Art. Alles ist hier.|Votre monde, à votre façon. Tout est ici.|Seu mundo, do seu jeito. Tudo está aqui.|Твой мир, по-твоему. Всё здесь.|عالمك على طريقتك. كل شيء هنا.|你的世界，你做主。一切尽在这里。|あなたの世界を、あなたらしく。すべてここに。|나의 세계, 나의 방식. 모든 것이 여기에.
+Time|Hora|Uhrzeit|Heure|Hora|Время|الوقت|时间|時刻|시간
+Workspace|Espacio de trabajo|Arbeitsbereich|Espace de travail|Área de trabalho|Рабочая область|مساحة العمل|工作区|ワークスペース|작업 공간
+notes saved|notas guardadas|gespeicherte Notizen|notes enregistrées|notas salvas|сохранённых заметок|ملاحظات محفوظة|条已保存笔记|件のノート|개의 저장된 노트
+Shortcuts|Accesos directos|Schnellzugriff|Raccourcis|Atalhos|Быстрый доступ|اختصارات|快捷方式|ショートカット|바로가기
+Write a note|Escribir una nota|Notiz schreiben|Écrire une note|Escrever uma nota|Написать заметку|اكتب ملاحظة|写笔记|ノートを書く|노트 쓰기
+Listen|Escuchar|Anhören|Écouter|Ouvir|Слушать|استمع|听音乐|聴く|듣기
+Account|Cuenta|Konto|Compte|Conta|Аккаунт|الحساب|账户|アカウント|계정
+Sign-in is not set up yet.|El inicio de sesión aún no está configurado.|Die Anmeldung ist noch nicht eingerichtet.|La connexion n’est pas encore configurée.|O login ainda não foi configurado.|Вход ещё не настроен.|لم يتم إعداد تسجيل الدخول بعد.|尚未设置登录。|ログインはまだ設定されていません。|로그인이 아직 설정되지 않았습니다.
+Sign in to see your notes and music on any device.|Inicia sesión para ver tus notas y música en cualquier dispositivo.|Melde dich an, um Notizen und Musik auf jedem Gerät zu sehen.|Connectez-vous pour retrouver vos notes et votre musique partout.|Entre para ver suas notas e músicas em qualquer aparelho.|Войдите, чтобы видеть заметки и музыку на любом устройстве.|سجّل الدخول لرؤية ملاحظاتك وموسيقاك على أي جهاز.|登录后可在任何设备上查看笔记和音乐。|ログインすると、どの端末でもノートと音楽を使えます。|로그인하면 어느 기기에서나 노트와 음악을 볼 수 있어요.
+Sign in|Iniciar sesión|Anmelden|Se connecter|Entrar|Войти|تسجيل الدخول|登录|ログイン|로그인
+Sign out|Cerrar sesión|Abmelden|Se déconnecter|Sair|Выйти|تسجيل الخروج|退出登录|ログアウト|로그아웃
+Signed in as|Sesión iniciada como|Angemeldet als|Connecté en tant que|Conectado como|Вы вошли как|مسجل الدخول باسم|已登录：|ログイン中：|로그인됨:
+Signing in…|Iniciando sesión…|Anmeldung läuft…|Connexion…|Entrando…|Вход…|جارٍ تسجيل الدخول…|正在登录…|ログイン中…|로그인 중…
+Signed out|Sesión cerrada|Abgemeldet|Déconnecté|Sessão encerrada|Вы вышли|تم تسجيل الخروج|已退出登录|ログアウトしました|로그아웃됨
+Syncing…|Sincronizando…|Synchronisiere…|Synchronisation…|Sincronizando…|Синхронизация…|جارٍ المزامنة…|正在同步…|同期中…|동기화 중…
+Synced|Sincronizado|Synchronisiert|Synchronisé|Sincronizado|Синхронизировано|تمت المزامنة|已同步|同期しました|동기화됨
+Could not save your latest changes, so you are still signed in. Check your connection.|No se guardaron los últimos cambios, así que sigues conectado. Revisa tu conexión.|Die letzten Änderungen wurden nicht gespeichert, du bleibst angemeldet. Prüfe die Verbindung.|Dernières modifications non enregistrées, vous restez connecté. Vérifiez la connexion.|Não foi possível salvar as últimas alterações; você continua conectado. Verifique a conexão.|Последние изменения не сохранены, вы всё ещё в аккаунте. Проверьте подключение.|تعذر حفظ آخر التغييرات، لذا ما زلت مسجلاً. تحقق من الاتصال.|无法保存最新更改，因此你仍处于登录状态。请检查网络。|最新の変更を保存できないため、ログインしたままです。接続を確認してください。|최근 변경 사항을 저장하지 못해 로그인 상태가 유지됩니다. 연결을 확인하세요.
+Email|Correo|E-Mail|E-mail|E-mail|Эл. почта|البريد الإلكتروني|邮箱|メール|이메일
+Password|Contraseña|Passwort|Mot de passe|Senha|Пароль|كلمة المرور|密码|パスワード|비밀번호
+Recent activity|Actividad reciente|Letzte Aktivität|Activité récente|Atividade recente|Недавние действия|النشاط الأخير|最近活动|最近の操作|최근 활동
+Welcome to Nexara|Te damos la bienvenida a Nexara|Willkommen bei Nexara|Bienvenue sur Nexara|Boas-vindas ao Nexara|Добро пожаловать в Nexara|مرحبًا بك في Nexara|欢迎使用 Nexara|Nexara へようこそ|Nexara에 오신 것을 환영합니다
+Saved note:|Nota guardada:|Notiz gespeichert:|Note enregistrée :|Nota salva:|Заметка сохранена:|تم حفظ الملاحظة:|已保存笔记：|ノートを保存：|노트 저장:
+Edited note:|Nota editada:|Notiz bearbeitet:|Note modifiée :|Nota editada:|Заметка изменена:|تم تعديل الملاحظة:|已编辑笔记：|ノートを編集：|노트 수정:
+Played|Reproducido:|Abgespielt:|Écouté :|Tocou:|Проиграно:|تم تشغيل:|已播放：|再生：|재생함:
+Added songs to music|Canciones añadidas|Songs hinzugefügt|Chansons ajoutées|Músicas adicionadas|Песни добавлены|تمت إضافة أغانٍ|已添加歌曲|曲を追加しました|노래를 추가함
+Added images to gallery|Imágenes añadidas|Bilder hinzugefügt|Images ajoutées|Imagens adicionadas|Изображения добавлены|تمت إضافة صور|已添加图片|画像を追加しました|이미지를 추가함
+Saved a drawing to Gallery|Dibujo guardado en la galería|Zeichnung in der Galerie gespeichert|Dessin ajouté à la galerie|Desenho salvo na galeria|Рисунок сохранён в галерею|تم حفظ رسمة في المعرض|绘画已存入图库|絵をギャラリーに保存|그림을 갤러리에 저장함
+Write, edit, tag and link your notes. Type [[Note title]] inside a note to link it to another note. Sign in on Home to sync them across devices.|Escribe, edita, etiqueta y enlaza notas. Escribe [[Título]] dentro de una nota para enlazarla con otra. Inicia sesión en Inicio para sincronizarlas.|Schreibe, bearbeite, tagge und verlinke Notizen. Mit [[Titel]] verlinkst du eine andere Notiz. Melde dich auf der Startseite an, um sie zu synchronisieren.|Écrivez, modifiez, étiquetez et reliez vos notes. Tapez [[Titre]] dans une note pour la lier à une autre. Connectez-vous sur Accueil pour les synchroniser.|Escreva, edite, marque e conecte notas. Digite [[Título]] numa nota para ligá-la a outra. Entre no Início para sincronizar.|Пишите, редактируйте, отмечайте тегами и связывайте заметки. Введите [[Название]], чтобы сослаться на другую. Войдите на главной для синхронизации.|اكتب ملاحظاتك وعدّلها وصنّفها واربطها. اكتب [[العنوان]] داخل ملاحظة لربطها بأخرى. سجّل الدخول من الرئيسية لمزامنتها.|编写、编辑、标记并链接笔记。在笔记中输入 [[标题]] 即可链接另一条笔记。在主页登录可跨设备同步。|ノートの作成・編集・タグ付け・リンクができます。[[タイトル]] と入力すると別のノートにリンクします。ホームでログインすると同期できます。|노트를 쓰고 고치고 태그와 링크를 달아 보세요. [[제목]]을 입력하면 다른 노트와 연결됩니다. 홈에서 로그인하면 동기화됩니다.
+Title|Título|Titel|Titre|Título|Название|العنوان|标题|タイトル|제목
+Write something… use [[Title]] to link notes|Escribe algo… usa [[Título]] para enlazar|Schreib etwas… [[Titel]] verlinkt Notizen|Écrivez… [[Titre]] pour lier des notes|Escreva algo… use [[Título]] para ligar notas|Напишите что-нибудь… [[Название]] — ссылка|اكتب شيئًا… استخدم [[العنوان]] للربط|写点什么… 用 [[标题]] 链接笔记|何か書く… [[タイトル]] でリンク|내용 입력… [[제목]]으로 연결
+Tags, comma separated|Etiquetas, separadas por comas|Tags, mit Komma getrennt|Étiquettes, séparées par des virgules|Marcadores, separados por vírgulas|Теги через запятую|وسوم مفصولة بفواصل|标签，用逗号分隔|タグ（カンマ区切り）|태그 (쉼표로 구분)
+Link to a note…|Enlazar a una nota…|Mit Notiz verlinken…|Lier à une note…|Ligar a uma nota…|Ссылка на заметку…|ربط بملاحظة…|链接到笔记…|ノートにリンク…|노트에 연결…
+Save note|Guardar nota|Notiz speichern|Enregistrer la note|Salvar nota|Сохранить заметку|حفظ الملاحظة|保存笔记|ノートを保存|노트 저장
+Update note|Actualizar nota|Notiz aktualisieren|Mettre à jour|Atualizar nota|Обновить заметку|تحديث الملاحظة|更新笔记|ノートを更新|노트 업데이트
+Cancel|Cancelar|Abbrechen|Annuler|Cancelar|Отмена|إلغاء|取消|キャンセル|취소
+Search notes|Buscar notas|Notizen suchen|Rechercher des notes|Buscar notas|Поиск заметок|ابحث في الملاحظات|搜索笔记|ノートを検索|노트 검색
+No notes found.|No se encontraron notas.|Keine Notizen gefunden.|Aucune note trouvée.|Nenhuma nota encontrada.|Заметки не найдены.|لا توجد ملاحظات.|没有找到笔记。|ノートがありません。|노트가 없습니다.
+Linked from:|Enlazada desde:|Verlinkt von:|Liée depuis :|Ligada em:|Ссылки отсюда:|مرتبطة من:|链接来源：|リンク元：|연결된 곳:
+words|palabras|Wörter|mots|palavras|слов|كلمات|字词|語|단어
+Add your own MP3s or other audio files and they stay in your library.|Añade tus MP3 u otros audios y se quedan en tu biblioteca.|Füge eigene MP3s oder Audiodateien hinzu; sie bleiben in deiner Bibliothek.|Ajoutez vos MP3 ou autres fichiers audio à votre bibliothèque.|Adicione seus MP3 ou outros áudios; eles ficam na sua biblioteca.|Добавляйте MP3 и другие аудиофайлы — они останутся в библиотеке.|أضف ملفات MP3 أو غيرها وستبقى في مكتبتك.|添加你的 MP3 或其他音频文件，它们会保存在音乐库中。|MP3などの音声ファイルを追加すると、ライブラリに保存されます。|MP3 등 오디오 파일을 추가하면 보관함에 저장됩니다.
+Add your songs|Añadir canciones|Songs hinzufügen|Ajouter des chansons|Adicionar músicas|Добавить песни|أضف أغانيك|添加歌曲|曲を追加|노래 추가
+Remove my songs|Quitar mis canciones|Meine Songs entfernen|Supprimer mes chansons|Remover minhas músicas|Удалить мои песни|إزالة أغانيّ|删除我的歌曲|曲を削除|내 노래 삭제
+All|Todas|Alle|Tout|Todas|Все|الكل|全部|すべて|전체
+Liked|Favoritas|Favoriten|Aimées|Curtidas|Любимые|المفضلة|喜欢|お気に入り|좋아요
+Recent|Recientes|Zuletzt|Récentes|Recentes|Недавние|الأخيرة|最近|最近|최근
+Pick a track|Elige una canción|Titel wählen|Choisissez un morceau|Escolha uma faixa|Выберите трек|اختر مقطعًا|选择曲目|曲を選択|곡을 선택하세요
+Add your songs to get started.|Añade canciones para empezar.|Füge Songs hinzu, um loszulegen.|Ajoutez des chansons pour commencer.|Adicione músicas para começar.|Добавьте песни, чтобы начать.|أضف أغاني للبدء.|添加歌曲即可开始。|曲を追加して始めましょう。|노래를 추가해 시작하세요.
+Add a song first|Primero añade una canción|Füge zuerst einen Song hinzu|Ajoutez d’abord une chanson|Adicione uma música primeiro|Сначала добавьте песню|أضف أغنية أولاً|请先添加歌曲|先に曲を追加してください|먼저 노래를 추가하세요
+My music|Mi música|Meine Musik|Ma musique|Minhas músicas|Моя музыка|موسيقاي|我的音乐|マイミュージック|내 음악
+A multiplayer VR survival and exploration game for Meta Quest, made by RaptorVR. Still in development.|Juego VR multijugador de supervivencia y exploración para Meta Quest, de RaptorVR. Aún en desarrollo.|Ein VR-Mehrspielerspiel über Überleben und Erkunden für Meta Quest von RaptorVR. Noch in Entwicklung.|Jeu VR multijoueur de survie et d’exploration pour Meta Quest, par RaptorVR. Encore en développement.|Jogo VR multijogador de sobrevivência e exploração para Meta Quest, da RaptorVR. Ainda em desenvolvimento.|Многопользовательская VR-игра о выживании и исследовании для Meta Quest от RaptorVR. Ещё в разработке.|لعبة واقع افتراضي جماعية للبقاء والاستكشاف على Meta Quest من RaptorVR. ما زالت قيد التطوير.|RaptorVR 为 Meta Quest 制作的多人 VR 生存探索游戏，仍在开发中。|RaptorVRが制作中の、Meta Quest向けマルチプレイVRサバイバル探索ゲーム。開発中です。|RaptorVR가 만드는 Meta Quest용 멀티플레이 VR 생존 탐험 게임. 개발 중입니다.
+Platforms|Plataformas|Plattformen|Plateformes|Plataformas|Платформы|المنصات|平台|対応機種|플랫폼
+Quest 2, Quest 3S and Quest 3|Quest 2, Quest 3S y Quest 3|Quest 2, Quest 3S und Quest 3|Quest 2, Quest 3S et Quest 3|Quest 2, Quest 3S e Quest 3|Quest 2, Quest 3S и Quest 3|Quest 2 وQuest 3S وQuest 3|Quest 2、Quest 3S 和 Quest 3|Quest 2、Quest 3S、Quest 3|Quest 2, Quest 3S, Quest 3
+Genre|Género|Genre|Genre|Gênero|Жанр|النوع|类型|ジャンル|장르
+Adventure, exploration, survival|Aventura, exploración, supervivencia|Abenteuer, Erkundung, Überleben|Aventure, exploration, survie|Aventura, exploração, sobrevivência|Приключения, исследование, выживание|مغامرة واستكشاف وبقاء|冒险、探索、生存|アドベンチャー、探索、サバイバル|어드벤처, 탐험, 생존
+Players|Jugadores|Spieler|Joueurs|Jogadores|Игроки|اللاعبون|玩家|プレイヤー|플레이어
+Online, one shared world|En línea, un mundo compartido|Online, eine gemeinsame Welt|En ligne, un monde partagé|Online, um mundo compartilhado|Онлайн, один общий мир|عبر الإنترنت في عالم مشترك|在线，共享同一世界|オンライン、共有ワールド|온라인, 하나의 공유 세계
+Release|Lanzamiento|Veröffentlichung|Sortie|Lançamento|Выход|الإصدار|发布|リリース|출시
+Targeted before 2028|Previsto antes de 2028|Geplant vor 2028|Prévue avant 2028|Previsto para antes de 2028|Планируется до 2028 года|مستهدف قبل 2028|目标在 2028 年前|2028年より前を予定|2028년 이전 목표
+About the game|Sobre el juego|Über das Spiel|À propos du jeu|Sobre o jogo|Об игре|عن اللعبة|关于游戏|ゲームについて|게임 소개
+Explore a huge island of about 17 × 19 miles with forests, desert, snowy mountains, plains and caves.|Explora una isla enorme de unas 17 × 19 millas con bosques, desierto, montañas nevadas, llanuras y cuevas.|Erkunde eine riesige Insel von etwa 17 × 19 Meilen mit Wäldern, Wüste, Schneebergen, Ebenen und Höhlen.|Explorez une île d’environ 17 × 19 miles : forêts, désert, montagnes enneigées, plaines et grottes.|Explore uma ilha enorme de cerca de 17 × 19 milhas com florestas, deserto, montanhas nevadas, planícies e cavernas.|Исследуйте огромный остров примерно 17 × 19 миль: леса, пустыня, снежные горы, равнины и пещеры.|استكشف جزيرة ضخمة بمساحة نحو 17 × 19 ميلاً فيها غابات وصحراء وجبال ثلجية وسهول وكهوف.|探索约 17 × 19 英里的巨大岛屿，有森林、沙漠、雪山、平原和洞穴。|約17×19マイルの巨大な島で、森、砂漠、雪山、平原、洞窟を探索しよう。|숲, 사막, 설산, 평원, 동굴이 있는 약 17 × 19마일의 거대한 섬을 탐험하세요.
+A giant spawn tree stands at the central hub, with a cave entrance at its roots.|Un árbol gigante de aparición se alza en el centro, con una cueva entre sus raíces.|In der Mitte steht ein riesiger Spawn-Baum mit einem Höhleneingang an den Wurzeln.|Un arbre d’apparition géant se dresse au centre, avec une grotte entre ses racines.|Uma árvore gigante de surgimento fica no centro, com uma caverna nas raízes.|В центре стоит гигантское дерево появления со входом в пещеру у корней.|شجرة ظهور عملاقة في المركز، وعند جذورها مدخل كهف.|中心枢纽矗立着一棵巨大的出生树，树根处有洞穴入口。|中央には巨大なスポーンツリーがあり、根元に洞窟の入口があります。|중앙에는 거대한 스폰 나무가 있고 뿌리에 동굴 입구가 있습니다.
+A volcanic island sits off the coast, and big updates change the map itself.|Hay una isla volcánica frente a la costa, y las grandes actualizaciones cambian el mapa.|Vor der Küste liegt eine Vulkaninsel, und große Updates verändern die Karte.|Une île volcanique se trouve au large, et les grosses mises à jour changent la carte.|Há uma ilha vulcânica na costa, e grandes atualizações mudam o mapa.|У побережья лежит вулканический остров, а крупные обновления меняют карту.|جزيرة بركانية قبالة الساحل، والتحديثات الكبيرة تغيّر الخريطة نفسها.|海岸外有一座火山岛，大型更新会改变地图本身。|沖には火山島があり、大型アップデートでマップが変化します。|해안 앞에는 화산섬이 있고, 대형 업데이트로 지도가 바뀝니다.
+The story comes together through audio tapes, documents and restricted areas.|La historia se descubre con cintas de audio, documentos y zonas restringidas.|Die Story erschließt sich durch Tonbänder, Dokumente und Sperrgebiete.|L’histoire se révèle via des cassettes, des documents et des zones interdites.|A história se revela por fitas de áudio, documentos e áreas restritas.|Сюжет раскрывается через аудиозаписи, документы и закрытые зоны.|تتكشف القصة عبر الأشرطة الصوتية والوثائق والمناطق المحظورة.|故事通过录音带、文件和禁区逐步拼凑出来。|物語は音声テープ、文書、立入禁止区域を通じて明らかになります。|이야기는 오디오 테이프, 문서, 제한 구역을 통해 드러납니다.
+Built in Unity, with a fixed virtual height so standing and sitting both work.|Hecho en Unity, con altura virtual fija para jugar de pie o sentado.|In Unity gebaut, mit fester virtueller Höhe für Stehen und Sitzen.|Créé avec Unity, avec une taille virtuelle fixe pour jouer debout ou assis.|Feito em Unity, com altura virtual fixa para jogar em pé ou sentado.|Сделана на Unity с фиксированной виртуальной высотой: можно играть стоя и сидя.|مبنية على Unity بارتفاع افتراضي ثابت لتلعب واقفًا أو جالسًا.|使用 Unity 制作，固定虚拟身高，站着坐着都能玩。|Unity製。仮想身長が固定なので、立っても座っても遊べます。|Unity로 제작했으며 가상 키가 고정되어 서서도 앉아서도 즐길 수 있습니다.
+Visit the website|Visitar el sitio web|Website besuchen|Voir le site|Visitar o site|Открыть сайт|زيارة الموقع|访问网站|ウェブサイトへ|웹사이트 방문
+Lore archive|Archivo de la historia|Lore-Archiv|Archives de l’histoire|Arquivo da história|Архив лора|أرشيف القصة|背景故事档案|ロア保管庫|세계관 자료실
+Join the Discord|Unirse al Discord|Discord beitreten|Rejoindre le Discord|Entrar no Discord|Наш Discord|انضم إلى Discord|加入 Discord|Discordに参加|Discord 참여
+Details change as the game is developed.|Los detalles cambian durante el desarrollo.|Details ändern sich während der Entwicklung.|Les détails évoluent avec le développement.|Os detalhes mudam durante o desenvolvimento.|Детали меняются по ходу разработки.|قد تتغير التفاصيل أثناء التطوير.|细节会随开发而变化。|内容は開発に伴い変わります。|세부 사항은 개발 중 바뀔 수 있습니다.
+Build 3D models out of shapes, then download them for your game. Saved in this browser.|Crea modelos 3D con formas y descárgalos para tu juego. Se guardan en este navegador.|Baue 3D-Modelle aus Formen und lade sie für dein Spiel herunter. In diesem Browser gespeichert.|Créez des modèles 3D avec des formes, puis téléchargez-les. Enregistrés dans ce navigateur.|Monte modelos 3D com formas e baixe para seu jogo. Salvos neste navegador.|Собирайте 3D-модели из фигур и скачивайте для игры. Хранятся в этом браузере.|ابنِ نماذج ثلاثية الأبعاد من الأشكال ثم نزّلها للعبتك. تُحفظ في هذا المتصفح.|用形状搭建 3D 模型，然后下载用于你的游戏。保存在此浏览器中。|図形で3Dモデルを作り、ゲーム用にダウンロードできます。このブラウザに保存されます。|도형으로 3D 모델을 만들어 게임용으로 내려받으세요. 이 브라우저에 저장됩니다.
+Cube|Cubo|Würfel|Cube|Cubo|Куб|مكعب|立方体|立方体|정육면체
+Sphere|Esfera|Kugel|Sphère|Esfera|Сфера|كرة|球体|球|구
+Cylinder|Cilindro|Zylinder|Cylindre|Cilindro|Цилиндр|أسطوانة|圆柱|円柱|원기둥
+Cone|Cono|Kegel|Cône|Cone|Конус|مخروط|圆锥|円錐|원뿔
+Pyramid|Pirámide|Pyramide|Pyramide|Pirâmide|Пирамида|هرم|棱锥|ピラミッド|피라미드
+Ring|Anillo|Ring|Anneau|Anel|Кольцо|حلقة|圆环|リング|고리
+Move|Mover|Bewegen|Déplacer|Mover|Перемещение|تحريك|移动|移動|이동
+Size|Tamaño|Größe|Taille|Tamanho|Размер|الحجم|大小|サイズ|크기
+Rotate|Girar|Drehen|Pivoter|Girar|Поворот|تدوير|旋转|回転|회전
+Position|Posición|Position|Position|Posição|Позиция|الموضع|位置|位置|위치
+Selected:|Seleccionado:|Ausgewählt:|Sélection :|Selecionado:|Выбрано:|المحدد:|已选择：|選択中：|선택됨:
+Drag an arrow to move it, or drag the shape to slide it.|Arrastra una flecha para moverlo, o la forma para deslizarla.|Ziehe einen Pfeil oder die Form selbst.|Tirez une flèche, ou faites glisser la forme.|Arraste uma seta, ou a própria forma.|Тяните стрелку или саму фигуру.|اسحب سهمًا لتحريكه، أو اسحب الشكل نفسه.|拖动箭头移动，或直接拖动形状。|矢印か図形をドラッグして動かします。|화살표나 도형을 끌어 옮기세요.
+Drag a square to stretch it, or the white dot to resize it all.|Arrastra un cuadrado para estirar, o el punto blanco para escalar todo.|Quadrat ziehen zum Strecken, weißen Punkt für alles.|Tirez un carré pour étirer, ou le point blanc pour tout redimensionner.|Arraste um quadrado para esticar, ou o ponto branco para redimensionar tudo.|Тяните квадрат для растяжения или белую точку для всего размера.|اسحب مربعًا للتمديد، أو النقطة البيضاء لتغيير الحجم كله.|拖动方块拉伸，或拖动白点整体缩放。|四角で伸ばし、白い点で全体を拡大縮小します。|사각형으로 늘리고, 흰 점으로 전체 크기를 바꾸세요.
+Drag a ring to turn it.|Arrastra un anillo para girarlo.|Ziehe einen Ring zum Drehen.|Tirez un anneau pour pivoter.|Arraste um anel para girar.|Тяните кольцо для поворота.|اسحب حلقة لتدويره.|拖动圆环旋转。|輪をドラッグして回します。|고리를 끌어 회전하세요.
+Add a shape, or click one to select it. Drag empty space to look around.|Añade una forma o haz clic para seleccionarla. Arrastra el fondo para mirar.|Füge eine Form hinzu oder klicke eine an. Ziehe den Hintergrund zum Umsehen.|Ajoutez ou cliquez une forme. Faites glisser le vide pour tourner la vue.|Adicione ou clique numa forma. Arraste o fundo para olhar em volta.|Добавьте фигуру или щёлкните по ней. Тяните пустое место для обзора.|أضف شكلاً أو انقر عليه لتحديده. اسحب الفراغ للنظر حولك.|添加或点击形状进行选择。拖动空白处旋转视角。|図形を追加かクリックで選択。余白をドラッグで視点移動。|도형을 추가하거나 클릭해 선택하세요. 빈 곳을 끌면 시점이 돌아갑니다.
+Copied|Copiado:|Kopiert:|Copié :|Copiado:|Скопировано:|تم النسخ:|已复制：|コピー：|복사됨:
+Press Ctrl+V to paste it.|Pulsa Ctrl+V para pegar.|Mit Strg+V einfügen.|Ctrl+V pour coller.|Pressione Ctrl+V para colar.|Нажмите Ctrl+V для вставки.|اضغط Ctrl+V للصق.|按 Ctrl+V 粘贴。|Ctrl+V で貼り付け。|Ctrl+V로 붙여넣으세요.
+Zoom in|Acercar|Vergrößern|Zoom avant|Aproximar|Приблизить|تكبير|放大|拡大|확대
+Zoom out|Alejar|Verkleinern|Zoom arrière|Afastar|Отдалить|تصغير|缩小|縮小|축소
+Undo|Deshacer|Rückgängig|Annuler|Desfazer|Отменить|تراجع|撤销|元に戻す|실행 취소
+Clear|Borrar todo|Leeren|Effacer|Limpar|Очистить|مسح|清空|クリア|지우기
+Clear the whole model?|¿Borrar todo el modelo?|Das ganze Modell löschen?|Effacer tout le modèle ?|Limpar o modelo inteiro?|Очистить всю модель?|مسح النموذج بالكامل؟|清空整个模型？|モデルをすべて消しますか？|모델 전체를 지울까요?
+Download .obj|Descargar .obj|.obj herunterladen|Télécharger .obj|Baixar .obj|Скачать .obj|تنزيل .obj|下载 .obj|.objをダウンロード|.obj 다운로드
+Color|Color|Farbe|Couleur|Cor|Цвет|اللون|颜色|色|색상
+Duplicate|Duplicar|Duplizieren|Dupliquer|Duplicar|Дублировать|تكرار|复制一份|複製|복제
+Delete|Eliminar|Löschen|Supprimer|Excluir|Удалить|حذف|删除|削除|삭제
+Delete?|¿Eliminar?|Löschen?|Supprimer ?|Excluir?|Удалить?|حذف؟|删除？|削除？|삭제?
+Delete all your songs from your account, on every device?|¿Eliminar todas tus canciones de la cuenta, en todos los dispositivos?|Alle Songs aus dem Konto auf allen Geräten löschen?|Supprimer toutes vos chansons du compte, sur tous les appareils ?|Excluir todas as músicas da conta, em todos os aparelhos?|Удалить все песни из аккаунта на всех устройствах?|حذف كل أغانيك من الحساب على جميع الأجهزة؟|从账户中删除所有歌曲（所有设备）？|アカウントの全曲を全端末から削除しますか？|계정의 모든 노래를 모든 기기에서 삭제할까요?
+Draw anything you want. Your drawing is kept in this browser.|Dibuja lo que quieras. Se guarda en este navegador.|Zeichne, was du willst. Es bleibt in diesem Browser.|Dessinez ce que vous voulez. Conservé dans ce navigateur.|Desenhe o que quiser. Fica salvo neste navegador.|Рисуйте что угодно. Рисунок хранится в этом браузере.|ارسم ما تشاء. يُحفظ رسمك في هذا المتصفح.|随心绘画。画作保存在此浏览器中。|自由に描けます。絵はこのブラウザに保存されます。|무엇이든 그려 보세요. 그림은 이 브라우저에 보관됩니다.
+Brush|Pincel|Pinsel|Pinceau|Pincel|Кисть|فرشاة|画笔|ブラシ|브러시
+Eraser|Borrador|Radierer|Gomme|Borracha|Ластик|ممحاة|橡皮擦|消しゴム|지우개
+Fill|Rellenar|Füllen|Remplir|Preencher|Заливка|تعبئة|填充|塗りつぶし|채우기
+Line|Línea|Linie|Ligne|Linha|Линия|خط|直线|直線|선
+Rectangle|Rectángulo|Rechteck|Rectangle|Retângulo|Прямоугольник|مستطيل|矩形|四角形|사각형
+Circle|Círculo|Kreis|Cercle|Círculo|Круг|دائرة|圆形|円|원
+Opacity|Opacidad|Deckkraft|Opacité|Opacidade|Прозрачность|الشفافية|不透明度|不透明度|불투명도
+Download|Descargar|Herunterladen|Télécharger|Baixar|Скачать|تنزيل|下载|ダウンロード|다운로드
+Save to Gallery|Guardar en la galería|In Galerie speichern|Ajouter à la galerie|Salvar na galeria|В галерею|حفظ في المعرض|保存到图库|ギャラリーに保存|갤러리에 저장
+Saved to your Gallery|Guardado en tu galería|In deiner Galerie gespeichert|Ajouté à votre galerie|Salvo na sua galeria|Сохранено в галерею|تم الحفظ في معرضك|已保存到图库|ギャラリーに保存しました|갤러리에 저장됨
+Clear the whole drawing?|¿Borrar todo el dibujo?|Die ganze Zeichnung löschen?|Effacer tout le dessin ?|Limpar o desenho inteiro?|Очистить весь рисунок?|مسح الرسم بالكامل؟|清空整幅画？|絵をすべて消しますか？|그림 전체를 지울까요?
+Keep your images, wallpapers and photos in one place. They stay in this browser.|Guarda imágenes, fondos y fotos en un solo lugar. Se quedan en este navegador.|Bilder, Hintergründe und Fotos an einem Ort. Sie bleiben in diesem Browser.|Vos images, fonds d’écran et photos au même endroit, dans ce navigateur.|Imagens, papéis de parede e fotos num só lugar, neste navegador.|Картинки, обои и фото в одном месте. Хранятся в этом браузере.|احتفظ بصورك وخلفياتك في مكان واحد. تبقى في هذا المتصفح.|把图片、壁纸和照片集中保存在此浏览器中。|画像・壁紙・写真をまとめて、このブラウザに保存します。|이미지, 배경화면, 사진을 이 브라우저 한곳에 보관하세요.
+Add images|Añadir imágenes|Bilder hinzufügen|Ajouter des images|Adicionar imagens|Добавить изображения|إضافة صور|添加图片|画像を追加|이미지 추가
+Remove all|Quitar todo|Alle entfernen|Tout supprimer|Remover tudo|Удалить всё|إزالة الكل|全部删除|すべて削除|모두 삭제
+No images yet. Tap “＋ Add images” to start your gallery.|Aún no hay imágenes. Pulsa “Añadir imágenes” para empezar.|Noch keine Bilder. Tippe auf „Bilder hinzufügen“.|Aucune image. Touchez « Ajouter des images ».|Nenhuma imagem ainda. Toque em “Adicionar imagens”.|Пока нет изображений. Нажмите «Добавить изображения».|لا صور بعد. اضغط «إضافة صور» للبدء.|还没有图片。点击“添加图片”开始。|画像はまだありません。「画像を追加」を押してください。|아직 이미지가 없습니다. “이미지 추가”를 눌러 시작하세요.
+Close|Cerrar|Schließen|Fermer|Fechar|Закрыть|إغلاق|关闭|閉じる|닫기
+Customization|Personalización|Anpassung|Personnalisation|Personalização|Настройка|التخصيص|个性化|カスタマイズ|꾸미기
+Make it yours. Changes save automatically.|Hazlo tuyo. Los cambios se guardan solos.|Mach es zu deinem. Änderungen werden automatisch gespeichert.|Faites-en le vôtre. Enregistrement automatique.|Deixe do seu jeito. As mudanças são salvas sozinhas.|Настройте под себя. Изменения сохраняются автоматически.|اجعله كما تحب. تُحفظ التغييرات تلقائيًا.|打造你的风格，更改会自动保存。|自分好みに。変更は自動保存されます。|내 마음대로 꾸미세요. 자동 저장됩니다.
+Language|Idioma|Sprache|Langue|Idioma|Язык|اللغة|语言|言語|언어
+Accent|Color de acento|Akzentfarbe|Couleur d’accent|Cor de destaque|Акцент|لون التمييز|强调色|アクセント色|강조 색
+Background|Fondo|Hintergrund|Arrière-plan|Fundo|Фон|الخلفية|背景|背景|배경
+Nebula|Nebulosa|Nebel|Nébuleuse|Nebulosa|Туманность|سديم|星云|星雲|성운
+Aurora|Aurora|Polarlicht|Aurore|Aurora|Сияние|الشفق|极光|オーロラ|오로라
+Solid|Sólido|Einfarbig|Uni|Sólido|Сплошной|لون واحد|纯色|単色|단색
+Clock style|Estilo del reloj|Uhrenstil|Style d’horloge|Estilo do relógio|Стиль часов|شكل الساعة|时钟样式|時計のスタイル|시계 스타일
+Classic|Clásico|Klassisch|Classique|Clássico|Классика|كلاسيكي|经典|クラシック|클래식
+Digital|Digital|Digital|Numérique|Digital|Цифровые|رقمي|数字|デジタル|디지털
+Neon|Neón|Neon|Néon|Neon|Неон|نيون|霓虹|ネオン|네온
+Elegant|Elegante|Elegant|Élégant|Elegante|Элегантные|أنيق|优雅|エレガント|우아함
+Analog|Analógico|Analog|Analogique|Analógico|Стрелочные|عقارب|指针|アナログ|아날로그
+Time format|Formato de hora|Zeitformat|Format de l’heure|Formato de hora|Формат времени|تنسيق الوقت|时间格式|時刻の形式|시간 형식
+12-hour|12 horas|12 Stunden|12 heures|12 horas|12 часов|12 ساعة|12 小时制|12時間|12시간
+24-hour (military)|24 horas|24 Stunden|24 heures|24 horas|24 часа|24 ساعة|24 小时制|24時間|24시간
+Layout|Diseño|Layout|Disposition|Layout|Макет|التخطيط|布局|レイアウト|레이아웃
+Comfortable|Cómodo|Bequem|Confortable|Confortável|Просторный|مريح|宽松|ゆったり|여유롭게
+Compact|Compacto|Kompakt|Compact|Compacto|Компактный|مضغوط|紧凑|コンパクト|촘촘하게
+Search notes, songs, settings… (press /)|Buscar notas, canciones, ajustes… (pulsa /)|Notizen, Songs, Einstellungen suchen… (/)|Rechercher notes, chansons, réglages… (/)|Buscar notas, músicas, ajustes… (tecle /)|Поиск заметок, песен, настроек… (/)|ابحث في الملاحظات والأغاني والإعدادات… (/)|搜索笔记、歌曲、设置…（按 /）|ノート・曲・設定を検索…（/）|노트, 노래, 설정 검색… (/)
+Open this page|Abrir esta página|Seite öffnen|Ouvrir cette page|Abrir esta página|Открыть страницу|افتح هذه الصفحة|打开此页面|このページを開く|이 페이지 열기
+Page|Página|Seite|Page|Página|Страница|صفحة|页面|ページ|페이지
+Note|Nota|Notiz|Note|Nota|Заметка|ملاحظة|笔记|ノート|노트
+Song|Canción|Song|Chanson|Música|Песня|أغنية|歌曲|曲|노래
+Setting|Ajuste|Einstellung|Réglage|Ajuste|Настройка|إعداد|设置|設定|설정
+Image|Imagen|Bild|Image|Imagem|Картинка|صورة|图片|画像|이미지
+Activity|Actividad|Aktivität|Activité|Atividade|Действие|نشاط|活动|操作|활동
+Tap to play|Toca para reproducir|Zum Abspielen tippen|Toucher pour écouter|Toque para ouvir|Нажмите, чтобы играть|اضغط للتشغيل|点击播放|タップで再生|눌러서 재생`;
+const LANG=(()=>{try{const v=JSON.parse(localStorage.getItem('inf_lang'));return LANGS.some(l=>l[0]===v)?v:'en'}catch(e){return 'en'}})();
+const LOC=LANG==='en'?[]:LANG;
+const DICT=new Map();
+if(LANG!=='en'){const col=LANGS.findIndex(l=>l[0]===LANG);WORDS.trim().split('\n').forEach(l=>{const p=l.split('|');DICT.set(p[0],p[col])})}
+function T(text){
+  if(LANG==='en')return text;
+  const[,pre,core,post]=/^(\s*(?:[＋✥⤢⟳]\s*)?)([\s\S]*?)((?:\s*[↗✓✦])?\s*)$/.exec(text);
+  let m,out=DICT.get(core);
+  if(out===undefined){
+    if(m=/^(Signed in as|Saved note:|Edited note:|Played) ([\s\S]*)$/.exec(core))out=T(m[1])+' '+m[2];
+    else if(m=/^Selected: (\w+)\. (.*)$/.exec(core))out=T('Selected:')+' '+T(m[1])+'. '+T(m[2]);
+    else if(m=/^Copied (\w+)\. (Press Ctrl\+V to paste it\.)$/.exec(core))out=T('Copied')+' '+T(m[1])+'. '+T(m[2]);
+    else if(m=/^(\d+) words · (.*)$/.exec(core))out=m[1]+' '+T('words')+' · '+m[2];
+  }
+  return out===undefined?text:pre+out+post}
+function startTranslating(){
+  if(LANG==='en')return;
+  const mine='#notes .card>.row b,#notes .card>p,#notes .tag,#ntags,#nlink option:not([value=""]),#tracks b,#gal .cap,#lang,script,style';
+  const text=n=>{if(!n.parentElement||n.parentElement.closest(mine))return;const v=T(n.nodeValue);if(v!==n.nodeValue)n.nodeValue=v};
+  const attrs=el=>['placeholder','title','aria-label'].forEach(a=>{const v=el.getAttribute(a);if(v){const t=T(v);if(t!==v)el.setAttribute(a,t)}});
+  const walk=n=>{if(n.nodeType===3)return text(n);if(n.nodeType!==1)return;attrs(n);n.childNodes.forEach(walk)};
+  walk(document.body);
+  new MutationObserver(list=>list.forEach(r=>r.type==='characterData'?text(r.target):r.addedNodes.forEach(walk))).observe(document.body,{subtree:true,childList:true,characterData:true});
+}
+const tabs=[['home','⌂','Home'],['work','✎','Notes'],['music','♫','Music'],['art','❀','Art'],['models','◆','Models'],['gallery','▣','Gallery'],['ai','✧','NexAI'],['themes','◐','Style']];
+$('#nav').innerHTML='<div class="logo"><img src="../assets/nexara-icon.png" alt="Nexara"></div>'+tabs.map(t=>`<button data-t="${t[0]}" title="${t[2]}">${t[1]}<small>${t[2]}</small></button>`).join('');
+let recent=ld('recent',['Welcome to Nexara']);
+function log(m){recent.unshift(m);recent=recent.slice(0,6);sv('recent',recent);renderHome()}
+function go(id){$$('section').forEach(s=>s.classList.toggle('on',s.id===id));$$('nav button').forEach(b=>b.classList.toggle('on',b.dataset.t===id))}
+$$('nav button').forEach(b=>b.onclick=()=>go(b.dataset.t));go('home');
+window.addEventListener('message',e=>{if(e.data&&e.data.type==='nexara:section')go(e.data.section)});
+if(location.hash){const target=location.hash.slice(1);if(tabs.some(t=>t[0]===target))go(target)}
+// Home
+const aiLinks=[['ChatGPT','https://chatgpt.com/'],['Claude','https://claude.ai/']];
+const shortcuts=[['Write a note','work'],['Listen','music']];
+$('#short').innerHTML=shortcuts.map(s=>`<span class="chip" data-g="${s[1]}">${s[0]}</span>`).join('');
+$('#short').insertAdjacentHTML('beforeend',aiLinks.map(l=>`<a class="chip" href="${l[1]}" target="_blank" rel="noopener" style="text-decoration:none">${l[0]} ↗</a>`).join(''));
+$$('[data-g]').forEach(c=>c.onclick=()=>go(c.dataset.g));
+let clk=ld('clock',{style:'classic',h24:false});
+function analog(d){const hand=(deg,len,w,col)=>'<line x1="50" y1="50" x2="'+(50+len*Math.sin(deg*Math.PI/180))+'" y2="'+(50-len*Math.cos(deg*Math.PI/180))+'" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  let marks='';for(let i=0;i<12;i++)marks+='<circle cx="'+(50+40*Math.sin(i*Math.PI/6))+'" cy="'+(50-40*Math.cos(i*Math.PI/6))+'" r="'+(i%3?1.2:2.4)+'" fill="currentColor"/>';
+  return '<svg viewBox="0 0 100 100" role="img" aria-label="'+d.toLocaleTimeString()+'"><circle cx="50" cy="50" r="47" fill="none" style="stroke:var(--a1)" stroke-width="3"/>'+marks+
+    hand((d.getHours()%12+d.getMinutes()/60)*30,23,4.5,'currentColor')+hand((d.getMinutes()+d.getSeconds()/60)*6,34,3,'var(--a3)')+'<circle cx="50" cy="50" r="3.5" style="fill:var(--a3)"/></svg>'}
+function tick(){const d=new Date(),el=$('#clock');el.className='big '+clk.style;
+if(clk.style==='analog')el.innerHTML=analog(d);else el.textContent=d.toLocaleTimeString(LOC,{hour:'2-digit',minute:'2-digit',hourCycle:clk.h24?'h23':'h12'});$('#date').textContent=d.toLocaleDateString(LOC,{weekday:'long',month:'long',day:'numeric'});
+const h=d.getHours();$('#hi').textContent=(h<12?'Good morning':h<18?'Good afternoon':'Good evening')+' ✦'}
+tick();setInterval(tick,5000);
+function drawClockOpts(){$$('#cstyle .chip').forEach(c=>c.classList.toggle('on',c.dataset.cs===clk.style));$$('#cfmt .chip').forEach(c=>c.classList.toggle('on',(c.dataset.h==='1')===clk.h24))}
+const setClock=()=>{sv('clock',clk);tick();drawClockOpts()};
+$('#cstyle').onclick=e=>{if(e.target.dataset.cs){clk.style=e.target.dataset.cs;setClock()}};
+$('#cfmt').onclick=e=>{if(e.target.dataset.h){clk.h24=e.target.dataset.h==='1';setClock()}};
+drawClockOpts();
+function renderHome(){$('#recent').innerHTML=recent.map(r=>`<li class="item">${esc(r)}</li>`).join('');$('#ncount').textContent=notes.length}
+// Discover
+const items=[['Tools','Excalidraw','Sketch diagrams that feel hand-drawn.'],['Tools','Regex101','Test and explain regular expressions.'],['Tech','WebGPU demos','See what next-gen graphics in the browser can do.'],['Tech','Rust in the browser','Fast code compiled to WebAssembly.'],['Projects','Open source hub','Find a beginner-friendly project to join.'],['Projects','Hackathon ideas','Starter prompts for weekend builds.'],['Tools','Color palettes','Generate harmonious color schemes.']];
+let cat='All';const cats=['All',...new Set(items.map(i=>i[0]))];
+function renderD(){if(!$('#chips'))return;$('#chips').innerHTML=cats.map(c=>`<span class="chip ${c===cat?'on':''}" data-c="${c}">${c}</span>`).join('');
+$('#dgrid').innerHTML=items.filter(i=>cat==='All'||i[0]===cat).map(i=>`<div class="card"><div class="ico">${{Tools:'🛠️',Games:'🎮',Tech:'⚡',Projects:'🚀'}[i[0]]}</div><div class="tag">${i[0]}</div><h3 style="margin:6px 0">${i[1]}</h3><div class="sub" style="margin:0">${i[2]}</div></div>`).join('');
+$$('[data-c]').forEach(c=>c.onclick=()=>{cat=c.dataset.c;renderD()})}
+renderD();
+// Notes
+let notes=ld('notes',[]).map((n,i)=>({id:n.id||Date.now()+i,t:n.t,b:n.b,tags:n.tags||[],pin:!!n.pin,col:n.col||0,ts:n.ts||Date.now()}));
+let editId=null,nq='',ntag='',nfocus=null,armed=null,ncol=0;
+const NC=['transparent','#8b5cf6','#3b82f6','#22d3ee','#ec4899'];
+const nsave=()=>{sv('notes',notes);renderHome();cloudSoon()};
+const findT=t=>notes.find(n=>n.t.toLowerCase()===t.trim().toLowerCase());
+const back=n=>notes.filter(x=>x.id!==n.id&&x.b.toLowerCase().includes('[['+n.t.toLowerCase()+']]'));
+function nbody(n){return n.b.split(/(\[\[[^\]]+\]\])/).map(p=>{const m=/^\[\[([^\]]+)\]\]$/.exec(p);if(!m)return esc(p);return '<a class="wl '+(findT(m[1])?'':'ghost')+'" data-l="'+encodeURIComponent(m[1])+'">'+esc(m[1])+'</a>'}).join('')}
+function drawCols(){$('#ncols').innerHTML=NC.map((c,i)=>'<span class="sw '+(i===ncol?'on':'')+'" data-c="'+i+'" style="width:26px;height:26px;margin-right:6px;display:inline-block;background:'+(c==='transparent'?'var(--panel2)':c)+'"></span>').join('')}
+function resetForm(){editId=null;ncol=0;$('#ntitle').value=$('#nbody').value=$('#ntg').value='';$('#nadd').textContent='Save note';$('#ncancel').style.display='none';drawCols();refreshSel()}
+function refreshSel(){$('#nlink').innerHTML='<option value="">Link to a note…</option>'+notes.filter(n=>n.id!==editId).map(n=>'<option value="'+n.id+'">'+esc(n.t)+'</option>').join('')}
+function renderN(){const q=nq.toLowerCase(),tags=[...new Set(notes.flatMap(n=>n.tags))];
+$('#ntags').innerHTML=tags.map(t=>'<span class="chip '+(t===ntag?'on':'')+'" data-tg="'+encodeURIComponent(t)+'">#'+esc(t)+'</span>').join('');
+const list=notes.filter(n=>(!ntag||n.tags.includes(ntag))&&(!q||(n.t+' '+n.b+' '+n.tags.join(' ')).toLowerCase().includes(q))).sort((a,b)=>b.pin-a.pin||b.ts-a.ts);
+$('#notes').innerHTML=list.map(n=>{const bl=back(n),w=n.b.trim()?n.b.trim().split(/\s+/).length:0;
+return '<div class="card" id="n'+n.id+'" style="border-left:4px solid '+NC[n.col]+'"><div class="row" style="justify-content:space-between"><b>'+esc(n.t)+'</b><span><button class="x" data-a="pin" data-id="'+n.id+'" title="Pin">'+(n.pin?'★':'☆')+'</button><button class="x" data-a="edit" data-id="'+n.id+'" title="Edit">✎</button><button class="x" data-a="del" data-id="'+n.id+'" title="Delete">'+(armed===n.id?'Delete?':'✕')+'</button></span></div>'
++'<p class="sub" style="margin:8px 0;white-space:pre-wrap">'+nbody(n)+'</p>'
++(n.tags.length?'<div>'+n.tags.map(t=>'<span class="tag">#'+esc(t)+'</span>').join(' ')+'</div>':'')
++(bl.length?'<div class="sub" style="margin:8px 0 0;font-size:12px">Linked from: '+bl.map(b=>'<a class="wl" data-l="'+encodeURIComponent(b.t)+'">'+esc(b.t)+'</a>').join(', ')+'</div>':'')
++'<div class="sub" style="margin:8px 0 0;font-size:12px">'+w+' words · '+new Date(n.ts).toLocaleDateString(LOC)+'</div></div>'}).join('')||'<p class="sub">No notes found.</p>';
+if(nfocus){const e=$('#n'+nfocus);if(e){e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.add('flash')}nfocus=null}
+refreshSel()}
+$('#notes').onclick=e=>{const a=e.target.closest('[data-a],[data-l]');if(!a)return;
+if(a.dataset.l){const t=decodeURIComponent(a.dataset.l),n=findT(t);if(n){nq='';ntag='';$('#nsearch').value='';nfocus=n.id;renderN()}else{resetForm();$('#ntitle').value=t;$('#nbody').focus();window.scrollTo({top:0,behavior:'smooth'})}return}
+const id=+a.dataset.id,n=notes.find(x=>x.id===id);if(!n)return;
+if(a.dataset.a==='pin'){n.pin=!n.pin;nsave()}
+if(a.dataset.a==='edit'){editId=id;$('#ntitle').value=n.t;$('#nbody').value=n.b;$('#ntg').value=n.tags.join(', ');ncol=n.col;drawCols();$('#nadd').textContent='Update note';$('#ncancel').style.display='';window.scrollTo({top:0,behavior:'smooth'})}
+if(a.dataset.a==='del'){if(armed===id){notes=notes.filter(x=>x.id!==id);armed=null;if(editId===id)resetForm();nsave()}else{armed=id;setTimeout(()=>{if(armed===id){armed=null;renderN()}},2500)}}
+renderN()};
+$('#ncols').onclick=e=>{const s=e.target.closest('[data-c]');if(s){ncol=+s.dataset.c;drawCols()}};
+$('#ntags').onclick=e=>{const c=e.target.closest('[data-tg]');if(c){const t=decodeURIComponent(c.dataset.tg);ntag=ntag===t?'':t;renderN()}};
+$('#nsearch').oninput=e=>{nq=e.target.value;renderN()};
+$('#ncancel').onclick=resetForm;
+$('#nlink').onchange=e=>{const n=notes.find(x=>x.id==e.target.value);if(!n)return;const ta=$('#nbody'),p=ta.selectionStart==null?ta.value.length:ta.selectionStart;ta.value=ta.value.slice(0,p)+'[['+n.t+']]'+ta.value.slice(p);ta.focus();e.target.value=''};
+$('#nadd').onclick=()=>{const t=$('#ntitle').value.trim()||'Untitled',b=$('#nbody').value.trim(),tg=$('#ntg').value.split(',').map(s=>s.trim().replace(/^#/,'')).filter(Boolean);if(!b&&t==='Untitled')return;
+if(editId&&notes.some(x=>x.id===editId)){const n=notes.find(x=>x.id===editId);if(n){const old=n.t;n.t=t;n.b=b;n.tags=tg;n.col=ncol;n.ts=Date.now();if(old!==t)notes.forEach(x=>{x.b=x.b.split('[['+old+']]').join('[['+t+']]')})}log('Edited note: '+t)}
+else{notes.unshift({id:Date.now(),t,b,tags:tg,pin:false,col:ncol,ts:Date.now()});log('Saved note: '+t)}
+resetForm();nsave();renderN()};
+drawCols();renderN();
+// Music
+const songs=[];
+let liked=ld('liked',[]),played=ld('played',[]),cur=-1,pos=0,playing=false,mt=null,mtab='All';
+function renderM(){$('#chips2').innerHTML=['All','Liked','Recent'].map(c=>`<span class="chip ${c===mtab?'on':''}" data-m="${c}">${c}</span>`).join('');
+let list=songs.map((s,i)=>i);if(mtab==='Liked')list=list.filter(i=>liked.includes(i));if(mtab==='Recent')list=played.filter((v,i,a)=>a.indexOf(v)===i&&songs[v]);
+$('#tracks').innerHTML=list.map(i=>`<li class="item track ${i===cur?'on':''}" data-i="${i}"><span><b>${esc(songs[i][0])}</b><br><span class="sub" style="margin:0">${songs[i][1]}</span></span><button class="x" data-l="${i}" aria-label="Like">${liked.includes(i)?'♥':'♡'}</button></li>`).join('')||'<p class="sub">Add your songs to get started.</p>';
+$$('[data-m]').forEach(c=>c.onclick=()=>{mtab=c.dataset.m;renderM()});
+$$('.track').forEach(t=>t.onclick=e=>{if(e.target.dataset.l!==undefined)return;play(+t.dataset.i)});
+$$('#tracks [data-l]').forEach(b=>b.onclick=()=>{const i=+b.dataset.l;liked=liked.includes(i)?liked.filter(x=>x!==i):[...liked,i];sv('liked',liked);renderM()})}
+function play(i){cur=i;pos=0;playing=true;played.unshift(i);played=played.slice(0,10);sv('played',played);$('#np').textContent=songs[i][0]+' – '+songs[i][1];$('#pp').textContent='❚❚';clearInterval(mt);
+mt=setInterval(()=>{if(!playing)return;pos++;$('#prog').style.width=Math.min(100,pos/songs[cur][2]*100)+'%';if(pos>=songs[cur][2])play((cur+1)%songs.length)},1000);log('Played '+songs[i][0]);renderM()}
+$('#pp').onclick=()=>{if(cur<0)return play(0);playing=!playing;$('#pp').textContent=playing?'❚❚':'▶'};
+renderM();
+// Real audio: tracks are synthesized live with the Web Audio API
+let ac=null,master=null,step=0;
+const scl=[[0,3,7,10],[0,2,7,9],[0,4,7,11],[0,3,5,7],[0,2,4,7]],rt=[220,196,246.94,233.08,174.61],bp=[100,70,120,85,66];
+function nt(f,t,d,ty,v){const o=ac.createOscillator(),g=ac.createGain();o.type=ty;o.frequency.value=f;g.gain.setValueAtTime(0.0001,t);g.gain.linearRampToValueAtTime(v,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(master);o.start(t);o.stop(t+d+.05)}
+function beat(){const i=cur,s=scl[i],r=rt[i],b=60/bp[i],t=ac.currentTime+.05;
+nt(r*(step%8>=4?2:1)*Math.pow(2,s[step%4]/12),t,b*1.8,i%2?'sine':'triangle',.2);
+if(step%4===0)nt(r/2*Math.pow(2,s[(step/4|0)%4]/12),t,b*3.5,'sine',.3);
+if(step%2===0&&i%2===0){const o=ac.createOscillator(),g=ac.createGain();o.frequency.setValueAtTime(140,t);o.frequency.exponentialRampToValueAtTime(40,t+.15);g.gain.setValueAtTime(.35,t);g.gain.exponentialRampToValueAtTime(.0001,t+.2);o.connect(g);g.connect(master);o.start(t);o.stop(t+.25)}
+step++}
+function play(i){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination)}ac.resume()}catch(e){$('#np').textContent='Audio is not available in this browser';return}
+cur=i;pos=0;step=0;playing=true;played.unshift(i);played=played.slice(0,10);sv('played',played);
+$('#np').textContent=songs[i][0]+' – '+songs[i][1];$('#pp').textContent='❚❚';clearInterval(mt);
+const b=60/bp[i];beat();
+mt=setInterval(()=>{if(!playing)return;beat();pos+=b;$('#prog').style.width=Math.min(100,pos/songs[cur][2]*100)+'%';if(pos>=songs[cur][2])play((cur+1)%songs.length)},b*1000);
+log('Played '+songs[i][0]);renderM()}
+$('#pp').onclick=()=>{if(cur<0)return play(0);playing=!playing;$('#pp').textContent=playing?'❚❚':'▶';try{playing?ac.resume():ac.suspend()}catch(e){}};
+// Real songs: add audio files from your device (stored in this browser)
+const au=new Audio();au.preload='metadata';
+function idb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('infinity_music',1);r.onupgradeneeded=()=>r.result.createObjectStore('f',{autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+async function saveF(f){try{const d=await idb();d.transaction('f','readwrite').objectStore('f').add({name:f.name,blob:f})}catch(e){}}
+function addS(n,b){songs.push([n.replace(/\.[^.]+$/,''),'My music',0,URL.createObjectURL(b)])}
+async function loadF(){try{const d=await idb();const q=d.transaction('f').objectStore('f').getAll();q.onsuccess=()=>{q.result.forEach(x=>addS(x.name,x.blob));renderM()}}catch(e){}}
+$('#mf').onchange=async e=>{for(const f of e.target.files){addS(f.name,f);await saveF(f)}e.target.value='';renderM();log('Added songs to music')};
+$('#mclr').onclick=async()=>{au.pause();clearInterval(mt);try{const d=await idb();d.transaction('f','readwrite').objectStore('f').clear()}catch(e){}songs.splice(0);if(cur>=0){cur=-1;playing=false;$('#np').textContent='Pick a track';$('#pp').textContent='▶';$('#prog').style.width='0'}liked=[];played=[];sv('liked',liked);sv('played',played);renderM()};
+au.ontimeupdate=()=>{if(cur>=0&&songs[cur][3]&&au.duration)$('#prog').style.width=au.currentTime/au.duration*100+'%'};
+au.onended=()=>play((cur+1)%songs.length);
+function play(i){const s=songs[i];clearInterval(mt);au.pause();
+if(!s[3]){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();master=ac.createGain();master.gain.value=.7;master.connect(ac.destination)}ac.resume()}catch(e){$('#np').textContent='Audio is not available in this browser';return}}else{try{ac&&ac.suspend()}catch(e){}}
+cur=i;pos=0;step=0;playing=true;played.unshift(i);played=played.slice(0,10);sv('played',played);
+$('#np').textContent=s[0]+' – '+s[1];$('#pp').textContent='❚❚';$('#prog').style.width='0';
+if(s[3]){au.src=s[3];au.play().catch(()=>{$('#np').textContent='Could not play '+s[0];playing=false;$('#pp').textContent='▶'})}
+else{const b=60/bp[i];beat();mt=setInterval(()=>{if(!playing)return;beat();pos+=b;$('#prog').style.width=Math.min(100,pos/s[2]*100)+'%';if(pos>=s[2])play((cur+1)%songs.length)},b*1000)}
+log('Played '+s[0]);renderM()}
+$('#pp').onclick=()=>{if(!songs.length){$('#np').textContent='Add a song first';return}if(cur<0)return play(0);const s=songs[cur];if(s[3]){if(au.paused){au.play();playing=true}else{au.pause();playing=false}}else{playing=!playing;try{playing?ac.resume():ac.suspend()}catch(e){}}$('#pp').textContent=playing?'❚❚':'▶'};
+if(!ld('nobuiltin',0)){liked=[];played=[];sv('liked',liked);sv('played',played);sv('nobuiltin',1)}
+loadF();
+// Site-wide search
+const pgs=[['home','Home','dashboard clock recent shortcuts'],['work','Notes','workspace notes ideas write'],['music','Music','songs player playlist audio upload'],['gallery','Gallery','images photos pictures wallpapers upload'],['models','Models','3d model design build shapes obj unity'],['art','Art','draw drawing paint sketch brush canvas'],['themes','Style','customization theme color background layout'],['ai','NexAI','ai assistant chat ask brainstorm help claude']];
+const gq=$('#gsq'),gr=$('#gres');let gout=[];
+function gsearch(){const q=gq.value.trim().toLowerCase();if(!q){gr.style.display='none';return}const out=[];
+pgs.forEach(p=>{if((p[1]+' '+T(p[1])+' '+p[2]).toLowerCase().includes(q))out.push({k:'Page',t:p[1],s:'Open this page',f:()=>go(p[0])})});
+notes.forEach(n=>{if((n.t+' '+n.b+' '+n.tags.join(' ')).toLowerCase().includes(q)){const i=n.b.toLowerCase().indexOf(q);out.push({k:'Note',t:n.t,s:i>=0?n.b.slice(Math.max(0,i-20),i+60).replace(/\s+/g,' '):n.tags.map(t=>'#'+t).join(' '),f:()=>{nq='';ntag='';$('#nsearch').value='';nfocus=n.id;go('work');renderN()}})}});
+songs.forEach((s,i)=>{if((s[0]+' '+s[1]).toLowerCase().includes(q))out.push({k:'Song',t:s[0],s:'Tap to play',f:()=>{go('music');play(i)}})});
+['Purple','Pink','Green','Orange','Red','Blue','Teal','Gold','Lime','Magenta','Sunset','Silver'].forEach((n,i)=>{if(('accent color theme '+n).toLowerCase().includes(q))out.push({k:'Setting',t:n+' accent',s:'Apply this color',f:()=>{th.a=i;sv('theme',th);applyT();go('themes')}})});
+[['Nebula',''],['Aurora','aurora'],['Solid','flat']].forEach(b=>{if(('background '+b[0]).toLowerCase().includes(q))out.push({k:'Setting',t:b[0]+' background',s:'Apply this background',f:()=>{th.bg=b[1];sv('theme',th);applyT();go('themes')}})});
+gal.forEach((g,i)=>{if(g.name.toLowerCase().includes(q))out.push({k:'Image',t:g.name,s:'Open in Gallery',f:()=>{go('gallery');gcur=i;showLb()}})});
+recent.forEach(r=>{if(r.toLowerCase().includes(q))out.push({k:'Activity',t:r,s:'Recent activity',f:()=>go('home')})});
+gout=out.slice(0,10);
+gr.innerHTML=gout.map((o,i)=>(o.u?'<a class="gi" href="'+o.u+'" target="_blank" rel="noopener" style="text-decoration:none;color:inherit" data-i="'+i+'">':'<div class="gi" data-i="'+i+'">')+'<span class="tag">'+o.k+'</span><b>'+esc(o.t)+'</b><span class="sub">'+esc(o.s)+'</span>'+(o.u?'</a>':'</div>')).join('')||'<div class="gi sub">No results for \u201c'+esc(gq.value)+'\u201d</div>';gr.style.display='block'}
+function gpick(i){const o=gout[i];if(!o)return;gr.style.display='none';gq.value='';gq.blur();o.f()}
+gq.oninput=gsearch;gq.onfocus=gsearch;
+gq.onkeydown=e=>{if(e.key==='Enter')gpick(0);if(e.key==='Escape'){gr.style.display='none';gq.blur()}};
+gr.onclick=e=>{const d=e.target.closest('[data-i]');if(d)gpick(+d.dataset.i)};
+document.addEventListener('click',e=>{if(!e.target.closest('#gs'))gr.style.display='none'});
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)){e.preventDefault();gq.focus()}});
+// Gallery (images are stored in this browser)
+let gal=[],gcur=0,garm=null;
+function gdb(){return new Promise((res,rej)=>{try{const r=indexedDB.open('infinity_gallery',1);r.onupgradeneeded=()=>r.result.createObjectStore('i',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}})}
+function gadd(f){return gdb().then(d=>new Promise((res,rej)=>{const q=d.transaction('i','readwrite').objectStore('i').add({name:f.name.replace(/\.[^.]+$/,''),blob:f});q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}))}
+function gpush(id,name,blob){gal.unshift({id,name,url:URL.createObjectURL(blob)})}
+async function gload(){try{const d=await gdb(),q=d.transaction('i').objectStore('i').getAll();q.onsuccess=()=>{q.result.forEach(x=>gpush(x.id,x.name,x.blob));drawG()}}catch(e){}}
+function drawG(){$('#gal').innerHTML=gal.map((g,i)=>'<div class="it" data-i="'+i+'"><img src="'+g.url+'" alt="'+esc(g.name).replace(/"/g,'&quot;')+'"><span class="cap">'+esc(g.name)+'</span><button class="x del" data-gd="'+i+'" aria-label="Delete">'+(garm===g.id?'Delete?':'\u2715')+'</button></div>').join('')||'<p class="sub">No images yet. Tap \u201c\uff0b Add images\u201d to start your gallery.</p>'}
+function showLb(){const g=gal[gcur];if(!g)return;$('#lbi').src=g.url;$('#lbc').textContent=g.name+'  \u00b7  '+(gcur+1)+' / '+gal.length;$('#lb').style.display='flex'}
+function stepLb(n){if(!gal.length)return;gcur=(gcur+n+gal.length)%gal.length;showLb()}
+$('#lbp').onclick=()=>stepLb(-1);$('#lbn').onclick=()=>stepLb(1);$('#lbx').onclick=()=>{$('#lb').style.display='none'};
+$('#lb').onclick=e=>{if(e.target.id==='lb')$('#lb').style.display='none'};
+document.addEventListener('keydown',e=>{if($('#lb').style.display!=='flex')return;if(e.key==='Escape')$('#lb').style.display='none';if(e.key==='ArrowLeft')stepLb(-1);if(e.key==='ArrowRight')stepLb(1)});
+$('#gal').onclick=async e=>{const d=e.target.closest('[data-gd]');
+if(d){const i=+d.dataset.gd,g=gal[i];if(!g)return;
+if(garm===g.id){gal.splice(i,1);garm=null;URL.revokeObjectURL(g.url);try{const db=await gdb();db.transaction('i','readwrite').objectStore('i').delete(g.id)}catch(x){}drawG()}
+else{garm=g.id;d.textContent='Delete?';setTimeout(()=>{if(garm===g.id){garm=null;drawG()}},2500)}return}
+const it=e.target.closest('[data-i]');if(it){gcur=+it.dataset.i;showLb()}};
+$('#gf').onchange=async e=>{for(const f of e.target.files){let id=Date.now()+Math.random();try{id=await gadd(f)}catch(x){}gpush(id,f.name.replace(/\.[^.]+$/,''),f)}e.target.value='';drawG();log('Added images to gallery')};
+$('#gclr').onclick=async()=>{gal.forEach(g=>URL.revokeObjectURL(g.url));gal=[];try{const d=await gdb();d.transaction('i','readwrite').objectStore('i').clear()}catch(e){}drawG()};
+drawG();gload();
+// Themes
+const acc=[['#8b5cf6','#3b82f6','#22d3ee'],['#ec4899','#8b5cf6','#f0abfc'],['#10b981','#06b6d4','#a7f3d0'],['#f59e0b','#ef4444','#fde68a'],['#ef4444','#be123c','#fca5a5'],['#2563eb','#1d4ed8','#60a5fa'],['#0d9488','#0369a1','#2dd4bf'],['#ca8a04','#c2410c','#facc15'],['#65a30d','#15803d','#a3e635'],['#c026d3','#7e22ce','#e879f9'],['#e11d48','#ea580c','#fb923c'],['#64748b','#475569','#cbd5e1']];
+let th=ld('theme',{a:0,bg:'',lay:''});
+function applyT(){if(!acc[th.a])th.a=0;const a=acc[th.a],r=document.documentElement.style;r.setProperty('--a1',a[0]);r.setProperty('--a2',a[1]);r.setProperty('--a3',a[2]);document.body.className=(th.bg+' '+th.lay).trim();
+$('#sws').innerHTML=acc.map((a,i)=>`<span class="sw ${i===th.a?'on':''}" data-a="${i}" style="margin:0;background:linear-gradient(135deg,${a[0]},${a[2]})"></span>`).join('');
+$$('#sws [data-a]').forEach(s=>s.onclick=()=>{th.a=+s.dataset.a;sv('theme',th);applyT()});
+$$('[data-bg]').forEach(c=>{c.classList.toggle('on',c.dataset.bg===th.bg);c.onclick=()=>{th.bg=c.dataset.bg;sv('theme',th);applyT()}});
+$$('[data-lay]').forEach(c=>{c.classList.toggle('on',c.dataset.lay===th.lay);c.onclick=()=>{th.lay=c.dataset.lay;sv('theme',th);applyT()}})}
+applyT();
+renderHome();
+// Sign in and sync (notes and music) using Supabase
+let sb=null,user=null,timer=null,queue=Promise.resolve();
+const status=t=>{$('#astat').textContent=t};
+const key=n=>n?JSON.stringify([n.t,n.b,n.tags,n.pin,n.col,n.ts]):'';
+const ok=r=>{if(r.error)throw r.error;return r.data};
+function run(job){queue=queue.then(async()=>{if(!user)return;status('Syncing…');await job();status('Synced ✓')}).catch(e=>status('Sync failed: '+(e.message||'check your connection')));return queue}
+function cloudSoon(){if(!user)return;clearTimeout(timer);timer=setTimeout(()=>run(noteSync),800)}
+async function noteSync(){
+  const data=ok(await sb.from('notes').select('id,data')),base=ld('base',{});
+  const remote=new Map(data.map(r=>[+r.id,r.data])),local=new Map(notes.map(n=>[n.id,n]));
+  const merged=[],up=[],del=[],next={};
+  for(const id of new Set([...remote.keys(),...local.keys(),...Object.keys(base).map(Number)])){
+    const l=local.get(id),r=remote.get(id),mine=key(l)!==(base[id]||''),n=mine?l:r;
+    if(n){merged.push(n);next[id]=key(n)}
+    if(mine&&key(l)!==key(r)){if(l)up.push({user_id:user.id,id,data:l});else del.push(id)}
+  }
+  notes=merged;sv('notes',notes);renderHome();renderN();
+  if(up.length)ok(await sb.from('notes').upsert(up,{onConflict:'user_id,id'}));
+  if(del.length)ok(await sb.from('notes').delete().in('id',del));
+  sv('base',next);
+}
+function localSongs(){return idb().then(d=>new Promise((res,rej)=>{const out=[],q=d.transaction('f').objectStore('f').openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return res(out);out.push({k:c.key,...c.value});c.continue()};q.onerror=()=>rej(q.error)}))}
+async function songSync(){
+  const left=[];let problem=null;
+  for(const f of await localSongs()){
+    const ext=(/\.[a-z0-9]+$/i.exec(f.name)||[''])[0],path=user.id+'/'+Date.now()+'-'+Math.random().toString(36).slice(2,8)+ext;
+    try{ok(await sb.storage.from('music').upload(path,f.blob,{contentType:f.blob.type||'audio/mpeg'}));
+      const r=await sb.from('songs').insert({path,name:f.name});if(r.error){await sb.storage.from('music').remove([path]);throw r.error}
+      (await idb()).transaction('f','readwrite').objectStore('f').delete(f.k)}
+    catch(e){problem=e;left.push(f)}
+  }
+  const rows=ok(await sb.from('songs').select('path,name').order('path'));
+  const urls=rows.length?ok(await sb.storage.from('music').createSignedUrls(rows.map(r=>r.path),86400)):[];
+  songs.splice(0);
+  rows.forEach((r,i)=>songs.push([r.name.replace(/\.[^.]+$/,''),'My music',0,urls[i].signedUrl]));
+  left.forEach(f=>addS(f.name,f.blob));renderM();
+  if(problem)throw new Error(left.length+' song(s) did not upload: '+problem.message);
+}
+function syncAll(){run(noteSync);return run(songSync)}
+function drawAccount(){$('#aform').style.display=sb&&!user?'flex':'none';$('#asignout').style.display=user?'':'none';
+  $('#awho').textContent=!sb?'Sign-in is not set up yet.':user?'Signed in as '+user.email:'Sign in to see your notes and music on any device.'}
+function setUser(u){
+  if((u&&u.id)===(user&&user.id))return;
+  user=u;drawAccount();status('');
+  if(!u)return;
+  if(ld('owner',u.id)!==u.id){notes=[];sv('notes',notes);sv('base',{});renderN();renderHome()}
+  sv('owner',u.id);syncAll();
+}
+if(SUPABASE_URL&&SUPABASE_KEY&&window.supabase){
+  sb=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+  sb.auth.onAuthStateChange((e,s)=>setTimeout(()=>setUser(s?s.user:null),0));
+  window.addEventListener('focus',()=>{if(!user)return;run(noteSync);if(!playing)run(songSync)});
+}
+$('#aform').onsubmit=async e=>{e.preventDefault();status('Signing in…');
+  const {error}=await sb.auth.signInWithPassword({email:$('#aemail').value.trim(),password:$('#apass').value});
+  status(error?error.message:'');if(!error)$('#apass').value=''};
+$('#asignout').onclick=async()=>{
+  let saved=true;await (queue=queue.then(noteSync).catch(()=>{saved=false}));
+  if(!saved){status('Could not save your latest changes, so you are still signed in. Check your connection.');return}
+  await sb.auth.signOut({scope:'local'});setUser(null);
+  notes=[];sv('notes',notes);sv('base',{});sv('owner',null);recent=['Signed out'];sv('recent',recent);
+  au.pause();au.removeAttribute('src');songs.splice(0);cur=-1;playing=false;$('#np').textContent='Pick a track';$('#pp').textContent='▶';$('#prog').style.width='0';
+  resetForm();renderN();renderM();renderHome();loadF()};
+const clearHere=$('#mclr').onclick;
+$('#mclr').onclick=async()=>{
+  if(user){if(!confirm(T('Delete all your songs from your account, on every device?')))return;
+    await run(async()=>{const rows=ok(await sb.from('songs').select('path'));if(!rows.length)return;const p=rows.map(r=>r.path);ok(await sb.storage.from('music').remove(p));ok(await sb.from('songs').delete().in('path',p))})}
+  await clearHere()};
+const addHere=$('#mf').onchange;
+$('#mf').onchange=async e=>{await addHere(e);if(user)run(songSync)};
+drawAccount();
+// 3D model builder
+(()=>{
+const cv=$('#mcv'),gl=cv.getContext('webgl',{preserveDrawingBuffer:true});
+if(!gl){$('#minfo').textContent='3D is not available in this browser.';return}
+// Every shape is a 2D outline spun around the vertical axis
+function lathe(prof,n,off=0){const tris=[],P=(p,j)=>{const t=off+j/n*Math.PI*2;return[p[0]*Math.cos(t),p[1],-p[0]*Math.sin(t)]};
+  for(let i=0;i<prof.length-1;i++)for(let j=0;j<n;j++){const a=P(prof[i],j),b=P(prof[i],j+1),c=P(prof[i+1],j+1),d=P(prof[i+1],j);
+    for(const t of[[a,b,c],[a,c,d]])if(Math.hypot(...cross(sub(t[1],t[0]),sub(t[2],t[0])))>1e-6)tris.push(t)}return tris}
+const sub=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],dot=(a,b)=>a[0]*b[0]+a[1]*b[1]+a[2]*b[2],
+  cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]],norm=a=>{const l=Math.hypot(...a)||1;return a.map(v=>v/l)};
+const arc=(n,f)=>Array.from({length:n+1},(_,i)=>f(i/n));
+const SHAPES={
+  Cube:lathe([[0,-.5],[Math.SQRT1_2,-.5],[Math.SQRT1_2,.5],[0,.5]],4,Math.PI/4),
+  Sphere:lathe(arc(12,t=>[t===0||t===1?0:.5*Math.sin(t*Math.PI),-.5*Math.cos(t*Math.PI)]),20),
+  Cylinder:lathe([[0,-.5],[.5,-.5],[.5,.5],[0,.5]],24),
+  Cone:lathe([[0,-.5],[.5,-.5],[0,.5]],24),
+  Pyramid:lathe([[0,-.5],[Math.SQRT1_2,-.5],[0,.5]],4,Math.PI/4),
+  Ring:lathe(arc(10,t=>{const a=t*Math.PI*2-Math.PI/2;return[.35+.15*Math.cos(a),.15*Math.sin(a)]}),28)};
+let parts=ld('model',[]),sel=-1,hist=[],yaw=.7,pitch=.5,dist=9,drag=null;
+const save=()=>sv('model',parts),snap=()=>{hist.push(JSON.stringify(parts));if(hist.length>50)hist.shift()};
+function world(o){const[rx,ry,rz]=o.r.map(v=>v*Math.PI/180);
+  const turn=(v,a,i,j)=>{const c=Math.cos(a),s=Math.sin(a),x=v[i],y=v[j];v[i]=x*c-y*s;v[j]=x*s+y*c};
+  return SHAPES[o.k].map(t=>t.map(p=>{const v=[p[0]*o.s[0],p[1]*o.s[1],p[2]*o.s[2]];turn(v,rz,0,1);turn(v,rx,1,2);turn(v,ry,2,0);return[v[0]+o.p[0],v[1]+o.p[1],v[2]+o.p[2]]}))}
+function camera(){const t=[0,.5,0],f=[-Math.cos(pitch)*Math.sin(yaw),-Math.sin(pitch),-Math.cos(pitch)*Math.cos(yaw)],
+  r=norm(cross(f,[0,1,0])),u=cross(r,f);return{eye:sub(t,f.map(v=>v*dist)),f,r,u}}
+const K=2.2;
+const prog=gl.createProgram();
+for(const[type,src]of[[gl.VERTEX_SHADER,'attribute vec3 p,c;uniform float a;varying vec3 v;void main(){v=c;gl_Position=vec4(p.x*'+K+'/a,p.y*'+K+',p.z*1.002-0.2002,p.z);}'],
+  [gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 v;void main(){gl_FragColor=vec4(v,1.);}']]){const s=gl.createShader(type);gl.shaderSource(s,src);gl.compileShader(s);gl.attachShader(prog,s)}
+gl.linkProgram(prog);gl.useProgram(prog);
+const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);
+['p','c'].forEach((n,i)=>{const l=gl.getAttribLocation(prog,n);gl.enableVertexAttribArray(l);gl.vertexAttribPointer(l,3,gl.FLOAT,false,24,i*12)});
+const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255);
+function draw(){if(!cv.clientWidth)return;const d=window.devicePixelRatio||1;cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;
+  gl.viewport(0,0,cv.width,cv.height);gl.clearColor(.05,.06,.12,1);gl.enable(gl.DEPTH_TEST);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  gl.uniform1f(gl.getUniformLocation(prog,'a'),cv.width/cv.height);
+  const cam=camera(),tri=[],line=[],put=(arr,p,c)=>{const q=sub(p,cam.eye);arr.push(dot(q,cam.r),dot(q,cam.u),dot(q,cam.f),...c)};
+  for(let i=-5;i<=5;i++)for(const[a,b]of[[[i,0,-5],[i,0,5]],[[-5,0,i],[5,0,i]]]){put(line,a,[.2,.23,.4]);put(line,b,[.2,.23,.4])}
+  const edges=[];
+  parts.forEach((o,i)=>world(o).forEach(t=>{const n=norm(cross(sub(t[1],t[0]),sub(t[2],t[0]))),light=.45+.55*Math.max(0,dot(n,norm([.5,1,.7])));
+    const c=rgb(o.c).map(v=>Math.min(1,v*light+(i===sel?.12:0)));t.forEach(p=>put(tri,p,c));
+    if(i===sel)for(let e=0;e<3;e++){put(edges,t[e],[1,1,1]);put(edges,t[(e+1)%3],[1,1,1])}}));
+  for(const[data,kind]of[[line,gl.LINES],[tri,gl.TRIANGLES],[edges,gl.LINES]]){gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(data),gl.STREAM_DRAW);gl.drawArrays(kind,0,data.length/6)}
+  drawHandles()}
+let mode='move';
+const AX=[[1,0,0],[0,1,0],[0,0,1]],COL=['#ff4d6d','#4ade80','#4aa8ff'];
+function spin(v,o,steps){v=[...v];const[rx,ry,rz]=o.r.map(a=>a*Math.PI/180);
+  const turn=(a,i,j)=>{const c=Math.cos(a),s=Math.sin(a),x=v[i],y=v[j];v[i]=x*c-y*s;v[j]=x*s+y*c};
+  if(steps>2)turn(rz,0,1);if(steps>1)turn(rx,1,2);if(steps>0)turn(ry,2,0);return v}
+function toScreen(p){const cam=camera(),q=sub(p,cam.eye),z=Math.max(.1,dot(q,cam.f)),w=cv.clientWidth,h=cv.clientHeight;
+  return[(dot(q,cam.r)*K/(w/h)/z+1)*w/2,(1-dot(q,cam.u)*K/z)*h/2]}
+const along=(p,d,l)=>p.map((v,i)=>v+d[i]*l);
+// The handles for the selected shape, in screen pixels
+function handles(){const o=parts[sel];if(!o||!cv.clientWidth)return[];const c=toScreen(o.p);
+  return[0,1,2].map(i=>{
+    if(mode==='rotate'){const n=i,axis=spin(AX[n],o,n===1?0:n===0?1:2);
+      const u=spin(AX[(n+1)%3],o,n===1?0:n===0?1:2),v=cross(axis,u),r=Math.max(...o.s)*.7+dist*.04;
+      return{i,axis,c,pts:arc(48,t=>{const a=t*Math.PI*2;return toScreen(o.p.map((p,k)=>p+(u[k]*Math.cos(a)+v[k]*Math.sin(a))*r))})}}
+    const axis=mode==='size'?spin(AX[i],o,3):AX[i],len=o.s[i]*.5+dist*.11,tip=toScreen(along(o.p,axis,len)),one=toScreen(along(o.p,axis,1));
+    return{i,axis,c,tip,vec:[one[0]-c[0],one[1]-c[1]],pts:[[c[0]+(tip[0]-c[0])*.25,c[1]+(tip[1]-c[1])*.25],tip]}})}
+function drawHandles(){const hs=handles(),line=(h,col,w)=>'<polyline points="'+h.pts.map(p=>p.join(',')).join(' ')+'" fill="none" stroke="'+col+'" stroke-width="'+w+'" stroke-linecap="round"/>';
+  $('#mgz').innerHTML=hs.map(h=>{const col=COL[h.i];let out=line(h,col,mode==='rotate'?3:5);
+    if(mode==='move'){const[x,y]=h.tip,a=Math.atan2(y-h.c[1],x-h.c[0]),q=d=>(x+Math.cos(a+d)*13)+','+(y+Math.sin(a+d)*13);out+='<polygon points="'+q(0)+' '+q(2.4)+' '+q(-2.4)+'" fill="'+col+'"/>'}
+    if(mode==='size')out+='<rect x="'+(h.tip[0]-8)+'" y="'+(h.tip[1]-8)+'" width="16" height="16" rx="3" fill="'+col+'"/>';
+    return out}).join('')+(mode==='size'&&hs.length?'<circle cx="'+hs[0].c[0]+'" cy="'+hs[0].c[1]+'" r="9" fill="#fff"/>':'')}
+function segDist(p,a,b){const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((p[0]-a[0])*dx+(p[1]-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(p[0]-a[0]-dx*t,p[1]-a[1]-dy*t)}
+const mouse=e=>{const b=cv.getBoundingClientRect();return[e.clientX-b.left,e.clientY-b.top]};
+function grab(e){const m=mouse(e),hs=handles();if(!hs.length)return null;
+  if(mode==='size'&&Math.hypot(m[0]-hs[0].c[0],m[1]-hs[0].c[1])<14)return{all:true,m,start:[...parts[sel].s]};
+  let best=null,near=14;for(const h of hs)for(let k=0;k<h.pts.length-1;k++){const d=segDist(m,h.pts[k],h.pts[k+1]);if(d<near){near=d;best=h}}
+  if(!best)return null;
+  return{...best,m,start:[...parts[sel][mode==='move'?'p':mode==='size'?'s':'r']],ang:Math.atan2(best.c[1]-m[1],m[0]-best.c[0]),turned:0}}
+function pull(h,e){const o=parts[sel],m=mouse(e),dx=m[0]-h.m[0],dy=m[1]-h.m[1],snapTo=v=>Math.round(v*20)/20;
+  if(h.all){const f=Math.max(.05,1+(dx-dy)/100);o.s=h.start.map(v=>Math.max(.05,snapTo(v*f)));return}
+  if(mode==='rotate'){const a=Math.atan2(h.c[1]-m[1],m[0]-h.c[0]);let d=a-h.ang;d=Math.atan2(Math.sin(d),Math.cos(d));h.ang=a;
+    h.turned+=dot(h.axis,sub(camera().eye,o.p))>0?d:-d;o.r[h.i]=Math.round(h.start[h.i]+h.turned*180/Math.PI);return}
+  const len2=h.vec[0]**2+h.vec[1]**2;if(len2<25)return;const move=(dx*h.vec[0]+dy*h.vec[1])/len2;
+  if(mode==='move')o.p[h.i]=snapTo(h.start[h.i]+move);else o.s[h.i]=Math.max(.05,snapTo(h.start[h.i]+move*2))}
+$('#mmode').onclick=e=>{const m=e.target.dataset.mode;if(!m)return;mode=m;$$('#mmode .chip').forEach(c=>c.classList.toggle('on',c.dataset.mode===m));panel();draw()};
+function ray(e){const b=cv.getBoundingClientRect(),x=(e.clientX-b.left)/b.width*2-1,y=1-(e.clientY-b.top)/b.height*2,cam=camera();
+  return{o:cam.eye,d:norm(cam.f.map((v,i)=>v+cam.r[i]*x*(b.width/b.height)/K+cam.u[i]*y/K))}}
+function pick(R){let best=-1,near=1e9;parts.forEach((o,i)=>world(o).forEach(([a,b,c])=>{
+  const e1=sub(b,a),e2=sub(c,a),h=cross(R.d,e2),det=dot(e1,h);if(Math.abs(det)<1e-8)return;
+  const s=sub(R.o,a),u=dot(s,h)/det,q=cross(s,e1),v=dot(R.d,q)/det,t=dot(e2,q)/det;
+  if(u>=0&&v>=0&&u+v<=1&&t>0&&t<near){near=t;best=i}}));return best}
+const onPlane=(R,y)=>{if(Math.abs(R.d[1])<.05)return null;const t=(y-R.o[1])/R.d[1];return t>0?[R.o[0]+R.d[0]*t,R.o[2]+R.d[2]*t]:null};
+const FIELDS=[['Position','p',.1],['Size','s',.1],['Rotate','r',15]];
+function panel(){const o=parts[sel];
+  $('#minfo').textContent=o?'Selected: '+o.k+'. '+({move:'Drag an arrow to move it, or drag the shape to slide it.',size:'Drag a square to stretch it, or the white dot to resize it all.',rotate:'Drag a ring to turn it.'})[mode]:'Add a shape, or click one to select it. Drag empty space to look around.';
+  $('#medit').style.display=o?'block':'none';if(!o)return;
+  $('#mcol').value=o.c;
+  $('#mnums').innerHTML=FIELDS.map(([label,k,st])=>'<div class="row" style="margin-bottom:8px;flex-wrap:wrap"><span style="width:70px">'+label+'</span>'+
+    ['X','Y','Z'].map((ax,i)=>'<label>'+ax+' <input type="number" step="'+st+'" data-f="'+k+i+'" value="'+(+o[k][i].toFixed(2))+'" style="width:82px"></label>').join('')+'</div>').join('')}
+const refresh=()=>{save();panel();draw()};
+$('#madd').innerHTML=Object.keys(SHAPES).map(k=>'<button class="chip" data-add="'+k+'">＋ '+k+'</button>').join('');
+$('#madd').onclick=e=>{const k=e.target.dataset.add;if(!k)return;snap();const n=parts.length%5;
+  parts.push({k,p:[n*.4,k==='Ring'?.15:.5,n*.4],s:[1,1,1],r:[0,0,0],c:'#8b5cf6'});sel=parts.length-1;refresh()};
+$('#mnums').onchange=e=>{const f=e.target.dataset.f,o=parts[sel];if(!f||!o)return;let v=parseFloat(e.target.value);
+  if(!isFinite(v))return panel();if(f[0]==='s')v=Math.max(.05,v);snap();o[f[0]][+f[1]]=v;refresh()};
+$('#mcol').onchange=e=>{if(!parts[sel])return;snap();parts[sel].c=e.target.value;refresh()};
+$('#mdup').onclick=()=>{if(!parts[sel])return;snap();const o=JSON.parse(JSON.stringify(parts[sel]));o.p[0]+=.5;o.p[2]+=.5;parts.push(o);sel=parts.length-1;refresh()};
+$('#mdel').onclick=()=>{if(!parts[sel])return;snap();parts.splice(sel,1);sel=-1;refresh()};
+$('#mundo').onclick=()=>{if(!hist.length)return;parts=JSON.parse(hist.pop());sel=-1;refresh()};
+$('#mnew').onclick=()=>{if(!parts.length||!confirm(T('Clear the whole model?')))return;snap();parts=[];sel=-1;refresh()};
+$('#min').onclick=()=>{dist=Math.max(3,dist-1.5);draw()};$('#mout').onclick=()=>{dist=Math.min(30,dist+1.5);draw()};
+cv.onwheel=e=>{e.preventDefault();dist=Math.min(30,Math.max(3,dist+Math.sign(e.deltaY)*.7));draw()};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);const h=grab(e);
+  if(h){drag={h,x:e.clientX,y:e.clientY,hit:sel,moved:false};return}
+  const R=ray(e),hit=pick(R);
+  drag={x:e.clientX,y:e.clientY,hit,moved:false};
+  if(hit>=0){sel=hit;const at=onPlane(R,parts[hit].p[1]);drag.off=at&&[parts[hit].p[0]-at[0],parts[hit].p[2]-at[1]];panel();draw()}};
+cv.onpointermove=e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+  if(!drag.moved&&Math.hypot(dx,dy)<4)return;
+  if(drag.h){if(!drag.moved)snap();pull(drag.h,e);drag.moved=true;panel();draw();return}
+  if(drag.hit>=0&&mode==='move'){const o=parts[drag.hit],at=onPlane(ray(e),o.p[1]);if(!at||!drag.off)return;if(!drag.moved)snap();
+    o.p[0]=Math.round((at[0]+drag.off[0])*10)/10;o.p[2]=Math.round((at[1]+drag.off[1])*10)/10}
+  else{yaw-=dx*.008;pitch=Math.min(1.4,Math.max(-1.4,pitch+dy*.008));drag.x=e.clientX;drag.y=e.clientY}
+  drag.moved=true;draw()};
+cv.onpointerup=cv.onpointercancel=()=>{if(!drag)return;if(drag.hit<0&&!drag.moved)sel=-1;drag=null;refresh()};
+function download(name,text){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'text/plain'}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+$('#mexp').onclick=()=>{if(!parts.length)return;let obj='mtllib model.mtl\n',mtl='',n=1;
+  parts.forEach((o,i)=>{const m='mat'+i;mtl+='newmtl '+m+'\nKd '+rgb(o.c).map(v=>v.toFixed(3)).join(' ')+'\n';obj+='o '+o.k+'_'+(i+1)+'\nusemtl '+m+'\n';
+    world(o).forEach(t=>{t.forEach(p=>obj+='v '+p.map(v=>v.toFixed(4)).join(' ')+'\n');obj+='f '+n+' '+(n+1)+' '+(n+2)+'\n';n+=3})});
+  download('model.obj',obj);setTimeout(()=>download('model.mtl',mtl),300)};
+// Ctrl+Z, Ctrl+C and Ctrl+V (Cmd on Mac) while the Models tab is open
+let clip=null;
+document.addEventListener('keydown',e=>{
+  if(!(e.ctrlKey||e.metaKey)||e.shiftKey||e.altKey||drag||!$('#models').classList.contains('on'))return;
+  const el=document.activeElement;if(el&&(el.tagName==='TEXTAREA'||(el.tagName==='INPUT'&&el.type!=='color'&&el.type!=='range')))return;
+  const k=e.key.toLowerCase();
+  if(k==='z'){e.preventDefault();$('#mundo').click()}
+  if(k==='c'&&parts[sel]){e.preventDefault();clip=JSON.stringify(parts[sel]);$('#minfo').textContent='Copied '+parts[sel].k+'. Press Ctrl+V to paste it.'}
+  if(k==='v'&&clip){e.preventDefault();snap();const o=JSON.parse(clip);o.p[0]+=.5;o.p[2]+=.5;clip=JSON.stringify(o);parts.push(o);sel=parts.length-1;refresh()}});
+new ResizeObserver(draw).observe(cv);panel();
+})();
+// Art: a drawing canvas
+(()=>{
+const cv=$('#acv'),cx=cv.getContext('2d',{willReadFrequently:true}),base=document.createElement('canvas'),bx=base.getContext('2d');
+base.width=cv.width;base.height=cv.height;
+let tool='brush',hist=[],stroke=null;
+const white=()=>{cx.fillStyle='#fff';cx.fillRect(0,0,cv.width,cv.height)};
+white();
+const saved=ld('art',null);if(saved){const im=new Image();im.onload=()=>cx.drawImage(im,0,0);im.src=saved}
+const keep=()=>{try{localStorage.setItem('inf_art',JSON.stringify(cv.toDataURL()));$('#amsg').textContent=''}catch(e){$('#amsg').textContent='This drawing is too big to keep after closing the page. Use Download.'}};
+const snap=()=>{hist.push(cx.getImageData(0,0,cv.width,cv.height));if(hist.length>20)hist.shift()};
+const undo=()=>{if(!hist.length||stroke)return;cx.putImageData(hist.pop(),0,0);keep()};
+const point=e=>{const b=cv.getBoundingClientRect();return[(e.clientX-b.left)/b.width*cv.width,(e.clientY-b.top)/b.height*cv.height]};
+function fill(x,y){x=Math.floor(x);y=Math.floor(y);const w=cv.width,h=cv.height;if(x<0||y<0||x>=w||y>=h)return;
+  const img=cx.getImageData(0,0,w,h),d=img.data,at=(y*w+x)*4,from=[d[at],d[at+1],d[at+2]],c=$('#acol').value,to=[1,3,5].map(i=>parseInt(c.slice(i,i+2),16)),a=$('#aop').value/100;
+  const seen=new Uint8Array(w*h),todo=[y*w+x];seen[y*w+x]=1;
+  while(todo.length){const p=todo.pop(),i=p*4;if(Math.abs(d[i]-from[0])+Math.abs(d[i+1]-from[1])+Math.abs(d[i+2]-from[2])>96)continue;
+    for(let k=0;k<3;k++)d[i+k]=d[i+k]*(1-a)+to[k]*a;
+    for(const n of[p%w?p-1:-1,p%w<w-1?p+1:-1,p-w,p+w])if(n>=0&&n<w*h&&!seen[n]){seen[n]=1;todo.push(n)}}
+  cx.putImageData(img,0,0)}
+function render(){const p=stroke.pts,[x0,y0]=p[0],[x,y]=p[p.length-1];
+  cx.drawImage(base,0,0);cx.save();
+  cx.strokeStyle=cx.fillStyle=tool==='eraser'?'#fff':$('#acol').value;
+  cx.globalAlpha=tool==='eraser'?1:$('#aop').value/100;cx.lineWidth=+$('#asize').value;cx.lineCap=cx.lineJoin='round';
+  cx.beginPath();
+  if(tool==='rect')cx.rect(x0,y0,x-x0,y-y0);
+  else if(tool==='circle')cx.ellipse((x0+x)/2,(y0+y)/2,Math.abs(x-x0)/2,Math.abs(y-y0)/2,0,0,7);
+  else{cx.moveTo(x0,y0);if(tool==='line')cx.lineTo(x,y);else p.forEach(q=>cx.lineTo(q[0]+.01,q[1]))}
+  cx.stroke();cx.restore()}
+cv.onpointerdown=e=>{if(stroke||e.button>0)return;snap();
+  if(tool==='fill'){fill(...point(e));keep();return}
+  cv.setPointerCapture(e.pointerId);bx.drawImage(cv,0,0);stroke={id:e.pointerId,pts:[point(e)]};render()};
+cv.onpointermove=e=>{if(!stroke||e.pointerId!==stroke.id)return;stroke.pts.push(point(e));render()};
+cv.onpointerup=cv.onpointercancel=e=>{if(!stroke||e.pointerId!==stroke.id)return;stroke=null;keep()};
+$('#atools').onclick=e=>{const t=e.target.dataset.tool;if(!t)return;tool=t;$$('#atools .chip').forEach(c=>c.classList.toggle('on',c.dataset.tool===t))};
+$('#aundo').onclick=undo;
+$('#aclear').onclick=()=>{if(!confirm(T('Clear the whole drawing?')))return;snap();white();keep()};
+$('#adown').onclick=()=>{const a=document.createElement('a');a.href=cv.toDataURL('image/png');a.download='drawing.png';a.click()};
+$('#agal').onclick=()=>cv.toBlob(async blob=>{const name='Drawing '+new Date().toLocaleString();let id=Date.now(),note='Saved to your Gallery ✓';
+  try{id=await gadd(new File([blob],name+'.x',{type:'image/png'}))}catch(e){note='Could not save it permanently. Use Download.'}
+  gpush(id,name,blob);drawG();$('#amsg').textContent=note;log('Saved a drawing to Gallery')});
+document.addEventListener('keydown',e=>{if((e.ctrlKey||e.metaKey)&&!e.shiftKey&&e.key.toLowerCase()==='z'&&$('#art').classList.contains('on')){e.preventDefault();undo()}});
+})();
+// NexAI secure connection placeholder. No provider credential is shipped in the browser.
+(()=>{
+const box=$('#nexaichat'),status=$('#nexaiProviderStatus');
+if(!box||!status)return;
+status.textContent='● SECURE CONNECTION PENDING';
+const d=document.createElement('div');d.className='msg ai';
+d.textContent='NexAI is being rebuilt for Nexara. Its secure AI connection will be available in a future update.';
+box.appendChild(d);
+$('#nexaiq').disabled=true;$('#nexaiq').placeholder='NexAI connection coming soon';
+$('#nexaisend').disabled=true;
+$$('[data-np]').forEach(c=>{c.style.opacity='.45';c.style.cursor='not-allowed';c.onclick=null});
+})();
+// Language picker
+$('#lang').innerHTML=LANGS.map(l=>'<option value="'+l[0]+'">'+l[1]+'</option>').join('');
+$('#lang').value=LANG;
+$('#lang').onchange=e=>{sv('lang',e.target.value);try{sessionStorage.setItem('inf_back','themes')}catch(x){}location.reload()};
+document.documentElement.lang=LANG;document.documentElement.dir=LANG==='ar'?'rtl':'ltr';
+try{const back=sessionStorage.getItem('inf_back');if(back){sessionStorage.removeItem('inf_back');go(back)}}catch(x){}
+startTranslating();
+</script>
+</body>
+</html>

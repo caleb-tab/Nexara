@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src https: http: data:">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexara</title>
+<link rel="stylesheet" href="chrome.css">
+</head>
+<body>
+<aside id="sidebar" class="expanded">
+  <div class="side-brand"><div class="brand-glyph"><img src="../assets/nexara-icon.png" alt="Nexara"></div><div class="brand-copy"><strong>NEXARA</strong><small>THE BROWSER, REIMAGINED</small></div></div>
+  <button class="side-action primary" id="side-new" title="New tab"><span class="side-icon">＋</span><span class="side-label">New tab</span><kbd>Ctrl T</kbd></button>
+  <div class="side-caption">WORKSPACE</div>
+  <nav class="side-nav">
+    <button class="side-link active" data-section="home" title="Start page"><span class="side-icon">⌂</span><span class="side-label">Start page</span></button>
+    <button class="side-link" data-section="ai" title="NexAI"><span class="side-icon ai-glyph">✧</span><span class="side-label">NexAI</span><span class="side-pill">AI</span></button>
+    <button class="side-link" data-section="work" title="Notes"><span class="side-icon">▤</span><span class="side-label">Notes</span></button>
+    <button class="side-link" data-section="music" title="Music"><span class="side-icon">♫</span><span class="side-label">Music</span></button>
+    <button class="side-link" data-section="gallery" title="Gallery"><span class="side-icon">▧</span><span class="side-label">Gallery</span></button>
+  </nav>
+  <div class="side-spacer"></div>
+  <div class="side-bottom">
+    <button class="side-link" id="side-settings" title="Settings"><span class="side-icon">⚙</span><span class="side-label">Appearance & settings</span></button>
+    <button class="side-link" id="sidebar-toggle" title="Collapse sidebar"><span class="side-icon">⇤</span><span class="side-label">Collapse sidebar</span></button>
+  </div>
+  <div class="side-version">NEXARA <span>·</span> 1.2.2</div>
+</aside>
+<div id="workspace">
+  <header id="topbar">
+    <div id="tabrow">
+      <div id="tabs" role="tablist"></div>
+      <button id="new" title="New tab (Ctrl+T)" aria-label="New tab">＋</button>
+      <div class="drag-space" aria-hidden="true"></div>
+      <button class="window-action" id="ai-toggle" title="Toggle NexAI panel" aria-label="Toggle NexAI panel">✧</button>
+    </div>
+    <div id="toolbar">
+      <div class="nav-group">
+        <button id="back" title="Back" aria-label="Back">‹</button>
+        <button id="fwd" title="Forward" aria-label="Forward">›</button>
+        <button id="reload" title="Reload" aria-label="Reload">↻</button>
+      </div>
+      <div class="address-wrap"><span class="secure-mark">◈</span><input id="url" type="text" spellcheck="false" autocomplete="off" placeholder="Search the web or enter a web address"><span class="address-hint">ENTER</span></div>
+      <button class="tool-action" id="home" title="Go to start page" aria-label="Home">⌂</button>
+      <button class="tool-action" id="more" title="More options" aria-label="More options">•••</button>
+    </div>
+  </header>
+  <section id="ai-panel" aria-label="NexAI assistant">
+    <div class="panel-head"><div><span class="panel-kicker">NEXARA INTELLIGENCE</span><h2>NexAI <span class="spark">✧</span></h2></div><button id="ai-close" title="Close NexAI panel">×</button></div>
+    <div class="ai-orb">✧</div>
+    <h3>Your browsing copilot.</h3>
+    <p>NexAI is being rebuilt for Nexara. The secure AI connection will be added in a later development phase.</p>
+    <div class="panel-note"><span class="note-dot"></span> AI connection not configured</div>
+    <button class="panel-primary" id="ai-open-workspace">Open NexAI workspace <span>↗</span></button>
+    <div class="panel-foot">NEXAI · A NEXARA FEATURE</div>
+  </section>
+</div>
+<script src="chrome.js"></script>
+</body>
+</html>
